@@ -1,4 +1,4 @@
-# Card Chess on the show
+# Card Janggi on the show
 
 How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants

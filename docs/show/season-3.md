@@ -99,8 +99,8 @@ Season 3 (Dead Again). Source: the Dead Again game-rules page, folded sections i
 ## Day 5
 - Before the games: Player A, eliminated earlier, returned from exile with 10 pieces after passing the exile trial (`magic-square`).
 - Main match: Hidden Word (`hidden-word`), 6 players, no alliance token. 1st and 2nd to the living quarters (B, C), 3rd to 5th to prison (D, E, A), 6th eliminated (F). The winner got 4 pieces.
-- Prison match: Tower of Formulas (`tower-of-formulas`), D, E, A. D and A survived, E was eliminated. 1st place prize: 3 pieces.
-- Exile: after the main match F joined; exile match 06, Flags of the World (`flags-of-the-world`), eliminated another exile.
+- Prison match: Tower of Equations (`tower-of-equations`), D, E, A. D and A survived, E was eliminated. 1st place prize: 3 pieces.
+- Exile: after the main match F joined; exile match 06, Flags Around the World (`flags-around-the-world`), eliminated another exile.
 - Exile: after the prison match E joined; exile match 07, Counting Squares (`count-the-rectangles`), eliminated another exile.
 - Survivors in the main game: B, C, D, A. Eliminated from it this day: F, E.
 - Cumulative prize money: 200 million won.
@@ -116,11 +116,11 @@ Season 3 (Dead Again). Source: the Dead Again game-rules page, folded sections i
 
 ## Day 7
 - Episode 14: the final between the 2 finalists, best of three games for the accumulated 200 million won.
-- Game 1: Card Chess (`card-chess`), final duel; won by Player A.
+- Game 1: Card Janggi (`card-janggi`), final duel; won by Player A.
 - Game 2: Color Link (`color-link`), final duel; won by Player B.
 - Game 3: Equation Traffic Light (`equation-traffic-light`), final duel; won by Player B.
 - Result: B champion 2:1, A runner-up.
-- Each finalist could practise Card Chess for 30 minutes with an eliminated player of their choice.
+- Each finalist could practise Card Janggi for 30 minutes with an eliminated player of their choice.
 - No hidden stage or prize mission mentioned.
 
 ## Exile (the hidden stage, Days 1 to 6)
@@ -135,5 +135,5 @@ By day (letters count arrivals in order):
 - Day 2: exile match 01, `piece-puzzle` (B out). E arrives after the main match. Exile match 02, `find-the-differences` (A and D out). F and G arrive after the prison match.
 - Day 3: exile match 03, `secret-code` (E out). H arrives after the main match. Exile match 04, `fence-building` (C out). Nobody arrives after the prison match (the player eliminated there could not join after a panic attack).
 - Day 4: F takes God's test and fails. I arrives after the main match. Exile match 05, `symmetry-puzzle` (H out). J arrives after the prison match.
-- Day 5: G has passed God's test and returns with 10 pieces. K arrives from the main match; exile match 06, `flags-of-the-world` (I out). L arrives from the prison match; exile match 07, `count-the-rectangles` (J out).
+- Day 5: G has passed God's test and returns with 10 pieces. K arrives from the main match; exile match 06, `flags-around-the-world` (I out). L arrives from the prison match; exile match 07, `count-the-rectangles` (J out).
 - Day 6: exile match 08, `point-gomoku`, K against L: K returns with 5 pieces, L is out. Exile closes; later eliminations are final.

@@ -6,10 +6,13 @@ import { GameIcon } from './GameIcon';
 import { GameIdContext, nameOf, useKeys } from './games/common';
 import { SCREENS } from './games/registry';
 import { HowToPlay, rulesHidden } from './HowTo';
-import { currentLang, gameShort, huName, type Lang, setGameScope, setLang, t, useLang } from './i18n';
+import { currentLang, gameShort, huName, setGameScope, t, useLang } from './i18n';
 import { setPaused, start, stop, usePlay } from './play';
 import { Replay } from './Replay';
+import { RulesView } from './Rules';
+import { takeLeftRules, useRulesPage } from './route';
 import { Snapshot } from './Snapshot';
+import { TopBar } from './TopBar';
 import type { GameInfo, PlayerResult } from './types';
 
 const KINDS: [string, string][] = [
@@ -25,6 +28,7 @@ const KINDS: [string, string][] = [
 export function App() {
   const play = usePlay();
   useLang();
+  const rules = useRulesPage();
   const current = play.current;
   const info = play.games.find((g) => g.id === current?.gameId);
   setGameScope(info?.id ?? null);
@@ -38,6 +42,8 @@ export function App() {
           <GameView info={info} view={current.view} results={current.results} />
           {play.replay && <Replay moment={play.replay} />}
         </>
+      ) : rules !== null ? (
+        <RulesView page={rules} games={play.games} />
       ) : (
         <Picker games={play.games} />
       )}
@@ -95,6 +101,11 @@ function Picker({ games }: { games: GameInfo[] }) {
   const [filter, setFilter] = useState<Filter>(ANY);
   // Below the sidebar width the filters fold away behind a button that counts the active ones.
   const [filtersOpen, setFiltersOpen] = useState(false);
+  // Coming back from the Rules view by a top bar link ("#games"), scroll to the part it names.
+  useEffect(() => {
+    const id = window.location.hash.slice(1);
+    if (takeLeftRules() && id && !id.startsWith('/')) document.getElementById(id)?.scrollIntoView();
+  }, []);
   const active = [...FILTERS.map((f) => f.key), ...SHOW_PICKS.map((p) => p.key)].filter((k) => filter[k] !== 'all').length;
   const shown = games.filter((g) => matches(g, filter));
   const random = () => {
@@ -103,17 +114,7 @@ function Picker({ games }: { games: GameInfo[] }) {
   };
   return (
     <div className="screen picker">
-      <nav className="topbar">
-        <a className="brand" href="#top" aria-label={t('Wicked Plan, top of the page')}>
-          <Grin className="brand-grin" />
-          <span>Wicked Plan</span>
-        </a>
-        <span className="topnav">
-          <a href="#how">{t('How it works')}</a>
-          <a href="#games">{t('Games')}</a>
-          <LangSwitch />
-        </span>
-      </nav>
+      <TopBar />
 
       <header className="hero" id="top">
         <Emblem className="hero-emblem" watching />
@@ -472,23 +473,6 @@ function Search({ value, onChange }: { value: string; onChange: (q: string) => v
       />
       <kbd className="key-hint search-key">/</kbd>
     </label>
-  );
-}
-
-/** EN / HU in the top bar. */
-function LangSwitch() {
-  const lang = useLang();
-  const pick = (l: Lang) => (
-    <button type="button" className="lang-btn" aria-pressed={lang === l} onClick={() => setLang(l)}>
-      {l.toUpperCase()}
-    </button>
-  );
-  return (
-    <fieldset className="lang-switch">
-      <legend className="sr-only">{t('Language')}</legend>
-      {pick('en')}
-      {pick('hu')}
-    </fieldset>
   );
 }
 

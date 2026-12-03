@@ -1,4 +1,4 @@
-# Tower of Formulas on the show
+# Tower of Equations on the show
 
 How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
@@ -6,7 +6,7 @@ are Player A, B …; letters are assigned separately in each section. **Gaps** l
 leaves open. Index: [On the show](README.md).
 
 ## Season 3 (Dead Again), Day 5: prison match
-- **Name in the source:** Tower of Formulas / Tower of Equations (5th prison match)
+- **Name in the source:** Tower of Formulas / Tower of Equations (5th prison match; the English Wikipedia says Tower of Equations)
 - **Players:** the 3 prisoners, each for themselves
 - **Stakes:** the lowest score is eliminated; 1st place gets 3 pieces
 

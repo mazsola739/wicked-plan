@@ -1,4 +1,4 @@
-# Flags of the World on the show
+# Flags Around the World on the show
 
 How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
@@ -6,7 +6,7 @@ are Player A, B …; letters are assigned separately in each section. **Gaps** l
 leaves open. Index: [On the show](README.md).
 
 ## Season 3 (Dead Again), Day 5: exile match 06
-- **Name in the source:** Flags of the World
+- **Name in the source:** Flags of the World (the English Wikipedia says Flags Around the World)
 - **Players:** 3 exiles, one of them just arrived from the main match
 - **Stakes:** elimination match; one player is out of the show for good
 

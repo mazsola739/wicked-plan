@@ -34,6 +34,24 @@ const hu: Locale = {
     Portfolio: 'Portfólió',
     'Source code': 'Forráskód',
 
+    // Rules view (how each game went on the show).
+    Rules: 'Szabályok',
+    'Rules pages': 'Szabályoldalak',
+    Overview: 'Áttekintés',
+    Seasons: 'Évadok',
+    'Season 2: Death Room': '2. évad: Death Room',
+    'Season 3: Dead Again': '3. évad: Dead Again',
+    'On the show': 'A műsorban',
+    'All rules': 'Minden szabály',
+    'Play our version': 'Játszd a mi változatunkat',
+    'No such page.': 'Nincs ilyen oldal.',
+    'This page could not be loaded.': 'Az oldalt nem sikerült betölteni.',
+    'The records are in English.': 'A leírások angolul vannak.',
+    "How each game was played on The Devil's Plan, game by game, and how each season went, day by day. Pick a page.":
+      'Hogyan játszották az egyes játékokat a The Devil’s Planben, játékonként, és hogyan zajlott az egyes évadok minden napja. Válassz egy oldalt.',
+    'The records are written in our own words from fan-wiki episode guides, in English. A detail can be wrong or missing: each page lists its gaps.':
+      'A leírások saját szavainkkal készültek rajongói wiki epizódismertetőkből, angolul. Egy adat lehet téves vagy hiányozhat: minden oldal felsorolja a hiányait.',
+
     // Catalogue.
     '{n} games': '{n} játék',
     '{n} of {total} games': '{n} / {total} játék',

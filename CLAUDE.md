@@ -18,6 +18,8 @@ Chat with the user in Hungarian.
 - **`docs/design.md`: the main plan**: decisions, milestones, open questions.
 - **`docs/games.md`: the game catalogue** (51 games, by type).
 - `docs/games/<game-id>.md`: one rules page per game; the page is the spec, write it first.
+- `docs/show/<id>.md`: how each game went on the show (60 games, 3 seasons), shown on the page under
+  Rules; a new page there needs its id in `NOT_YET` of `Rules.tsx` if we have no version of the game.
 - `docs/dev.md`: dev tools (tunnel, pre-commit, Biome, agents).
 
 When a rule or number changes, change it in the docs first, then the code.
@@ -40,6 +42,8 @@ apps/web/src/
   App.tsx               landing (hero, How it works, catalogue with filters), game view, result panel
   Emblem.tsx            the Observer (the user's art in assets/: hood.webp, face.webp), the peeking face, the SVG crown mark
   GameIcon.tsx          each game's neon icon (the user's art, assets/icons/<game-id>.webp)
+  TopBar.tsx            the top bar of the picker and the Rules view (brand, links, Rules, EN / HU)
+  Rules.tsx, Markdown.tsx, route.ts   the Rules view (#/rules/<id>): docs/show/<id>.md read on the page; Rules.css
   styles.css            theme tokens (:root) and shared styles; see "Visual identity" in docs/design.md
   games/registry.tsx    game id → screen component (every game is already listed)
   games/<Name>.tsx      one screen per game (default export, props: ScreenProps)

@@ -1,8 +1,8 @@
 # On the show
 
 How every game was played on The Devil's Plan, one page per game, and one page per season for the
-frame around the games. These pages are background only: the spec of our versions is in
-[docs/games](../games.md), and nothing here ships with the web page.
+frame around the games. These pages are read on the web page, under **Rules** in the top bar
+(`apps/web/src/Rules.tsx`); the spec of our versions is in [docs/games](../games.md).
 
 Source: the NamuWiki episode guides and game-rules pages (English machine translation), recorded in
 November 2026 in our own words, with no contestant names. Machine translation and gaps in the source
@@ -23,7 +23,7 @@ mean a detail can be wrong; check the **Gaps** list of a section before relying 
 | [Balance Mancala](colour-mancala.md) | S2 D5 | [rules](../games/colour-mancala.md) |
 | [Big Small](big-or-small.md) | S2 D7 | [rules](../games/big-or-small.md) |
 | [Blind Gomoku](blind-gomoku.md) | S1 D5, S1 D6 | [rules](../games/blind-gomoku.md) |
-| [Card Chess](card-chess.md) | S3 D7 | none |
+| [Card Janggi](card-janggi.md) | S3 D7 | none |
 | [Color Link](color-link.md) | S3 D7 | none |
 | [Cooperative Puzzle](spinning-puzzle-wheel.md) | S1 D1 | [rules](../games/spinning-puzzle-wheel.md) |
 | [Count the Cubes](count-the-cubes.md) | S3 D1 | [rules](../games/count-the-cubes.md) |
@@ -35,7 +35,7 @@ mean a detail can be wrong; check the **Gaps** list of a section before relying 
 | [Equation High-Low](equation-hi-lo.md) | S1 D6 | [rules](../games/equation-hi-lo.md) |
 | [Equation Pyramid](equation-target.md) | S2 D6 | [rules](../games/equation-target.md) |
 | [Equation Traffic Light](equation-traffic-light.md) | S3 D7 | none |
-| [Flags of the World](flags-of-the-world.md) | S3 D5 | none |
+| [Flags Around the World](flags-around-the-world.md) | S3 D5 | none |
 | [Four Player Three in a Row](hidden-fourth-player.md) | S1 D6 | [rules](../games/hidden-fourth-player.md) |
 | [Fragments of Memory](memory-scene-quiz.md) | S1 D2 | [rules](../games/memory-scene-quiz.md) |
 | [Gem Black Market](jewel-black-market.md) | S3 D3 | [rules](../games/jewel-black-market.md) |
@@ -70,7 +70,7 @@ mean a detail can be wrong; check the **Gaps** list of a section before relying 
 | [The Knight's Tour](knights-tour.md) | S2 D2 | [rules](../games/knights-tour.md) |
 | [The Virus Game](virus-game.md) | S1 D1 | [rules](../games/virus-game.md) |
 | [Time Auction](time-auction.md) | S2 D2 | [rules](../games/time-auction.md) |
-| [Tower of Formulas](tower-of-formulas.md) | S3 D5 | none |
+| [Tower of Equations](tower-of-equations.md) | S3 D5 | none |
 | [Treasure Island](treasure-island.md) | S2 D4 | [rules](../games/treasure-island.md) |
 | [Triple Dice](dice-prediction.md) | S2 D4 | [rules](../games/dice-prediction.md) |
 | [Unknown](hidden-rules-race.md) | S2 D2 | [rules](../games/hidden-rules-race.md) |

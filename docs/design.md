@@ -25,7 +25,16 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   English name, as Netflix uses it (source: the English Wikipedia article on the show); the digital
   rules, texts, art and look are our own. The How to play of the complex games for several players
   ends with one round from the show, the contestants called Player A, B … (no real names).
-- **All 51 catalogue games have a digital version** (done 2026-11-23).
+- **All 51 catalogue games have a digital version** (done 2026-11-23). The show had at least 60
+  games: 9 more (Hidden Word, Tower of Equations, Gradation, Hit, Stay, Card Janggi, Color Link,
+  Equation Traffic Light, Flags Around the World, Point Gomoku) have no version here yet; all 60 are
+  recorded in `docs/show/`.
+- **Rules view** (decided 2026-12-03): the top bar has a **Rules** link (also on a phone) to
+  `#/rules`: how each game went on the show, one page per game and per season, read from
+  `docs/show/<id>.md` (loaded when opened; `Rules.tsx`, `Markdown.tsx`). The list beside the page
+  is the picker's sidebar list (same metal-icon buttons, A to Z, plus Seasons; the show's games with
+  no version here have no icon); on a phone the list comes first, then the page with a way back. A
+  game we have has a "Play our version" button. The records stay English; the frame is translated.
 - **Timers only where the game's rules give one** (decided 2026-11-24): a time limit, a race
   ("as fast as you can", "the fastest right answer wins") or time as the resource, as the game's
   line in `docs/games.md` says. Everywhere else you take your time: a phase ends when everyone has

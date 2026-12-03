@@ -1,0 +1,255 @@
+/* The Rules view (Rules.tsx) and the top bar's Rules link (TopBar.tsx). The list on the left is the
+   picker's sidebar list (.side-list, styles.css), so the two look alike and change together. */
+
+/* On a narrow phone the other in-page links give way, but Rules stays; the bar tightens so the
+   brand, Rules and EN / HU fit on one line at 360 px. */
+@media (max-width: 559px) {
+  .app .topbar {
+    padding: 0 12px;
+  }
+
+  .topbar .brand {
+    gap: 8px;
+    font-size: 0.72rem;
+    letter-spacing: 0.06em;
+  }
+
+  .topbar .brand span {
+    white-space: nowrap;
+  }
+
+  .topbar .topnav a.topnav-keep {
+    display: inline-flex;
+    padding: 0 8px;
+  }
+
+  .topbar .lang-btn {
+    min-width: 36px;
+  }
+}
+
+.topnav a[aria-current="page"] {
+  color: var(--cyan);
+  text-shadow: 0 0 8px color-mix(in srgb, var(--cyan) 60%, transparent);
+}
+
+.rules-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+/* Phone: the overview shows its text, then the list; a page shows only itself, with a way back. */
+.rules-article {
+  order: 0;
+  min-width: 0;
+}
+
+.rules-nav {
+  order: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rules[data-open="yes"] .rules-nav {
+  display: none;
+}
+
+.rules-nav .side-list {
+  display: block;
+  border-top: none;
+  padding-top: 0;
+}
+
+.rules-group {
+  margin: 10px 0 0;
+  padding-top: 8px;
+  border-top: 1px solid var(--line);
+}
+
+/* A row with no icon keeps the icon's room, so the names line up. */
+.rules-noicon {
+  flex: none;
+  width: 30px;
+  height: 30px;
+}
+
+/* The page you are on keeps the glass band and the bar that the mouse gives a row. */
+.rules-nav .side-list button[aria-current="page"] {
+  color: color-mix(in srgb, var(--row) 35%, var(--text));
+}
+
+.rules-nav .side-list button[aria-current="page"]::before {
+  transform: none;
+  opacity: 1;
+}
+
+.rules-nav .side-list button[aria-current="page"]::after {
+  opacity: 1;
+}
+
+.rules-back {
+  align-self: flex-start;
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch);
+  color: var(--muted);
+  text-decoration: none;
+  font-size: 0.85rem;
+}
+
+.rules-intro,
+.rules-record {
+  gap: 12px;
+}
+
+.rules-intro h2,
+.rules-record h2 {
+  margin: 0;
+  font-family: var(--display);
+  font-size: 1.5rem;
+  color: var(--silver);
+  letter-spacing: 0.06em;
+}
+
+.rules-intro p,
+.rules-record p {
+  margin: 0;
+}
+
+.rules-play {
+  align-self: flex-start;
+}
+
+/* The record text. */
+.md {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  min-width: 0;
+  line-height: 1.55;
+  overflow-wrap: anywhere;
+}
+
+.md h3,
+.md h4,
+.md h5 {
+  margin: 14px 0 0;
+  color: var(--silver);
+}
+
+.md h3 {
+  padding-top: 12px;
+  border-top: 1px solid var(--line);
+  font-size: 1.15rem;
+}
+
+.md h4 {
+  font-size: 1rem;
+  color: var(--cyan);
+}
+
+.md h5 {
+  font-size: 0.9rem;
+}
+
+.md p,
+.md ul,
+.md ol {
+  margin: 0;
+}
+
+.md ul,
+.md ol {
+  padding-left: 22px;
+}
+
+.md li + li {
+  margin-top: 4px;
+}
+
+.md li > ul,
+.md li > ol {
+  margin-top: 4px;
+}
+
+.md code {
+  padding: 1px 5px;
+  border-radius: 4px;
+  background: var(--panel-2);
+  font-size: 0.9em;
+}
+
+.md a,
+.md-link {
+  color: var(--cyan);
+}
+
+.md-link {
+  padding: 0;
+  border: none;
+  background: none;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.md-table {
+  overflow-x: auto;
+}
+
+.md table {
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.md th,
+.md td {
+  padding: 6px 10px;
+  border: 1px solid var(--line);
+  text-align: left;
+  vertical-align: top;
+}
+
+.md th {
+  background: var(--panel-2);
+  color: var(--silver);
+}
+
+@media (min-width: 1024px) {
+  .app:has(> .rules) {
+    max-width: 1240px;
+  }
+
+  .rules-body {
+    display: grid;
+    grid-template-columns: 264px minmax(0, 1fr);
+    gap: 28px;
+    align-items: start;
+  }
+
+  .rules-nav {
+    order: 0;
+    position: sticky;
+    top: 16px;
+    max-height: calc(100dvh - 32px);
+    overflow-y: auto;
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--cyan) 40%, transparent) transparent;
+  }
+
+  /* On a desktop the list stays beside the page. */
+  .rules[data-open="yes"] .rules-nav {
+    display: flex;
+  }
+
+  .rules-back {
+    display: none;
+  }
+
+  .rules-article {
+    max-width: 820px;
+  }
+}
