@@ -6,7 +6,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { Dropdown } from './Dropdown';
 import { ANY, activeCount, type Filter, Filters, KINDS, LEVELS, matches } from './Filters';
 import { GameIcon } from './GameIcon';
-import { huName, t, useLang } from './i18n';
+import { t, useLang } from './i18n';
 import { type Links, Markdown, splitTitle } from './Markdown';
 import { start } from './play';
 import { markLeftRules, rulesHref } from './route';
@@ -198,10 +198,7 @@ function Record({ entry, links }: { entry: Entry; links: Links }) {
         ← {t('All rules')}
       </a>
       <div className="label">{t('On the show')}</div>
-      <h2>
-        {label(entry)}
-        {huName(entry.id) && <span className="name-hu">({huName(entry.id)})</span>}
-      </h2>
+      <h2>{label(entry)}</h2>
       {ours && (
         <button type="button" className="btn primary small rules-play" onClick={() => links.play(entry.id)}>
           {t('Play our version')}

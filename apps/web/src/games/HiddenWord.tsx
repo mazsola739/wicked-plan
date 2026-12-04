@@ -59,7 +59,7 @@ const pct = (score: number) => `${(score / 10).toFixed(1)}%`;
 /** Lower case without accents, so "fenyo" finds "fenyőfa". */
 const fold = (s: string) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 
-/** The word list: a filter box and a scrollable list in the page's language; tap a word to choose it. */
+/** The word list: a filter box and a scrollable list (the words stay English in both languages); tap a word to choose it. */
 function WordList({
   words,
   chosen,

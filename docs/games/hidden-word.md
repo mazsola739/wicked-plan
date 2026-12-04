@@ -23,7 +23,7 @@ proposals where the show source leaves a gap.
 ## Rules in detail
 
 - **Seats:** 4 to 6 (min 4; the show had 6). Round 1 and round 2: each seat is the questioner once per round, in an order drawn by the seed (source).
-- **Hands:** each seat gets five common nouns (source). **(ours)** The lexicon is 300 common nouns in our own list; the seed deals 5 to each seat, no word twice in a game. The round-1 word is chosen by the seat from its 5, round 2 from the 4 left (source).
+- **Hands:** each seat gets five common nouns (source). **(ours)** The lexicon is 300 common nouns in our own list; the seed deals 5 to each seat, no word twice in a game. The words stay English in both page languages. The round-1 word is chosen by the seat from its 5, round 2 from the 4 left (source).
 - **Similarity (ours):** the show used a language model. We use a fixed table: every lexicon word has weighted topic tags (meaning, use, place, group), and similarity = tag overlap (cosine of tag vectors) scaled to 0 to 100%, shown with one decimal. Identical meaning clusters can reach 95%+. Same input = same score, so the rules stay pure and seeded.
 - **Legal hints:** a lexicon noun that is not the hidden word and not one containing it or contained in it (ours). Hints already given in the turn cannot be repeated.
 - **Hint phase:** up to **10 hint words in 15 minutes** (source). A hint at **95% or more** ends the phase at once (source). If the 10 hints end without 95%, the best-scoring hint is marked as the best hint and the phase ends (ours, the source is unclear).

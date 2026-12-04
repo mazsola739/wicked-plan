@@ -1,6 +1,6 @@
 **Cél:** érd el, hogy kitalálják a tippszavaidból a szavadat, találd ki a többiekét, és a végén neked legyen a legtöbb pontod.
 
-- Kapsz **öt hétköznapi főnevet**. Minden fordulóban kiválasztod egyiküket rejtett szónak. A 2. fordulóban egy másikat.
+- Kapsz **öt hétköznapi főnevet** (a szavak angolok). Minden fordulóban kiválasztod egyiküket rejtett szónak. A 2. fordulóban egy másikat.
 - Mindenki sorra kerül kérdezőként. Kérdezőként egymás után **tippszavakat** adsz. Mindegyik után a játék megmutatja a tippszó és a rejtett szó **hasonlóságát** (0 és 100% között).
 - A többiek látják a tippszavakat és a pontszámokat, de a szót nem. Ha a tippszavak elfogytak, mindenki más leír **egy tippet**. A tippek egyszerre derülnek ki.
 - Egy **95%-os vagy jobb** tippszó azonnal lezárja a tippszakaszt. Legfeljebb 10 tippszó után a szakasz mindenképp véget ér.

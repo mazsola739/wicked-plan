@@ -14,7 +14,7 @@ pick one and play. Solo puzzles are played alone; games for several players are 
     brackets, and the title stays "Wicked Plan" with "(Gonosz terv)" under it. The repo, code, docs
     and commits stay English. How: `apps/web/src/i18n.ts` (`t(english)`: the English text is the
     key, a missing translation shows the English); `locales/hu/common.ts` for the page,
-    `locales/hu/<game-id>.ts` per game (Hungarian name and short, screen strings, patterns for the
+    `locales/hu/<game-id>.ts` per game (Hungarian name (used by the search; the page shows the English name) and short, screen strings, patterns for the
     lines the rules write) and `locales/hu/howto/<game-id>.md` (the Hungarian How to play).
 - **No rooms and no server for now:** the page is a game picker. A room/server layer may come later;
   the rules keep secrets out of the views so a server could referee without changes.
@@ -91,17 +91,18 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   Observer (a flicker at each switch).
 - **Palette** (the owner's colour system, 2026-11-26; the tokens are in `:root` of `styles.css`):
   near-black background (#08090F), graphite surfaces (#141520, raised #0E0F18), neutral edges
-  (#343447); the mascot's **cyan** (#20E9FF) for focus and the main action and **violet** (#A855F7)
-  for emphasis; **silver** for the title. Each kind of filter has its own colours, never one shared
+  (#343447); the mascot's **cyan** (#00DFFF) for the main action and **violet** (#963CFF) for emphasis (the
+  same as seats 1 and 2), the accent purple #7C3AED, **silver** (#B8C2D4) for the title and board lines;
+  states: right green #00D68F, warning amber #FFBF00, wrong red #FF304F. Each kind of filter has its own colours, never one shared
   set, each one hue growing stronger or darker: difficulty (clear and strong: easy green #00E05A,
-  normal blue #0A6CFF, medium orange #FF8A00, hard red #FF1430, expert magenta #D21CFF), season (a
+  normal blue #0A6CFF, medium orange #FF6A00, hard red #FF1430, expert magenta #D21CFF), season (a
   strong blue darkening as the show got harsher: 1 #2E9BFF, 2 #1A5FE0, 3 #13309E), day (pink from
   light to dark, #FF9ECD … #9A0C59), category (violet growing stronger: logic #CBA6FF, strategy
   #B98AFF, bluff #A66CFC, social #9450F2, auction #8038E2, memory #6D25CC, speed #5C16B4), players
-  (solo silver #C9CED8, multiplayer gold #E8B84A) and the game types (cyan to dark cyan: main
+  (solo silver #C0C8D8, multiplayer gold #E5B300) and the game types (cyan to dark cyan: main
   #14E6FF, mini #00C8E4, team #00AAC8, prison #008DAC, hidden #007E9C, exile #006B88, final duels
   #005874). The
-  neutral resets (All games, Any level, Any season, Any day) are quiet and share one soft white with the search field and the dropdowns (`--soft`, the text colour 62% over the edge grey): their edge, chosen row, tick and lamp. Small text keeps
+  neutral resets (All games, Any level, Any season, Any day) are quiet and share one soft grey-white with the search field and the dropdowns (`--soft`, the muted text colour #A6A5BC): their edge, chosen row, tick and lamp. Small text keeps
   4.5:1 contrast: a too-dark accent is brightened for text (a chip label is its colour 60% over the
   text colour; the season and the day on the card are brightened too).
 - **Filter buttons:** one size for every hexagon control (38 px high, one label size: `--hex-h`,
@@ -143,6 +144,9 @@ pick one and play. Solo puzzles are played alone; games for several players are 
     `--board-line` lines. Cards and tiles are dark glass (`--glass`, edge `--glass-edge`) with light
     text and neon symbols, like the floating cards of the key art. Glow is soft and only on what
     matters (your pieces, a selection, a win).
+  - **Game colours** (2026-12-04), also the seat order: cyan #00DFFF (you), purple #963CFF, pink
+    #FF2DAB, yellow #FFD500, green #00E676, orange #FF7900, blue #2979FF, white #F4F5FF; red #FF1744,
+    black #222330, board #0D0C14.
 - **Broadcast feel** (decided 2026-11-23): the games feel like a televised mind-game show where an
   unseen host watches and speaks to you over a live feed. Our own wording and look, no lines or
   images from films.

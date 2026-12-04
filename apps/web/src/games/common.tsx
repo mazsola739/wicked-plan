@@ -1,6 +1,6 @@
 import { createContext, useContext, useEffect, useRef, useState } from 'react';
 import { GameIcon } from '../GameIcon';
-import { huName, t } from '../i18n';
+import { t } from '../i18n';
 
 export { move } from '../play';
 
@@ -78,10 +78,7 @@ export function GameTop({ title, step, score }: { title: string; step: string; s
         {id && <GameIcon id={id} className="title-icon" />}
         <div>
           <div className="label">{step}</div>
-          <h2>
-            {title}
-            {id && huName(id) && <span className="name-hu">({huName(id)})</span>}
-          </h2>
+          <h2>{title}</h2>
         </div>
       </div>
       <div className="score big">{score}</div>

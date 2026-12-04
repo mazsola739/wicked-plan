@@ -6,7 +6,7 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Emblem, reducedMotion } from './Emblem';
 import { GameIcon } from './GameIcon';
-import { howToHu, huName, t, useLang } from './i18n';
+import { howToHu, t, useLang } from './i18n';
 
 const PAGES = import.meta.glob('../../../docs/games/*.md', {
   query: '?raw',
@@ -157,7 +157,6 @@ export function HowToPlay({ id, name, onClose }: { id: string; name: string; onC
         <div className="label">{t('How to play')}</div>
         <h2 ref={heading} tabIndex={-1} className="tx-title">
           {name}
-          {huName(id) && <span className="name-hu">({huName(id)})</span>}
         </h2>
         {goal && <TypedGoal goal={goal} skip={skip} onDone={finish} />}
         <div className={done ? 'tx-rest' : 'tx-rest waiting'}>

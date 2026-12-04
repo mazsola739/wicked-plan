@@ -6,7 +6,7 @@ import { GameIcon } from './GameIcon';
 import { GameIdContext, nameOf } from './games/common';
 import { SCREENS } from './games/registry';
 import { HowToPlay, rulesHidden } from './HowTo';
-import { currentLang, gameShort, huName, setGameScope, t, useLang } from './i18n';
+import { currentLang, gameShort, setGameScope, t, useLang } from './i18n';
 import { setPaused, start, stop, usePlay } from './play';
 import { Replay } from './Replay';
 import { RulesView } from './Rules';
@@ -234,10 +234,7 @@ function Picker({ games }: { games: GameInfo[] }) {
                         <CardBadges g={g} />
                         <button type="button" className="game-btn" onClick={() => start(g.id)}>
                           <span className="game-head">
-                            <strong>
-                              {g.name}
-                              {huName(g.id) && <span className="name-hu">({huName(g.id)})</span>}
-                            </strong>
+                            <strong>{g.name}</strong>
                           </span>
                           <span className="game-short">{gameShort(g.id, g.short)}</span>
                           {/* The card's foot: players on the left, where it was on the show on the right. */}

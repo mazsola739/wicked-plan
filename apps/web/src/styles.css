@@ -13,15 +13,15 @@
   --muted: #a6a5bc;
   --text-disabled: #66677d;
   --accent: #7c3aed;
-  --accent-2: #20e9ff;
-  --cyan: #20e9ff;
-  --violet: #a855f7;
+  --accent-2: var(--g-cyan);
+  --cyan: var(--g-cyan);
+  --violet: var(--g-purple);
   --focus: #ffffff;
-  --danger: #f07891;
-  --silver: #d7dbe4;
-  --ok: #34d399;
-  --warn: #facc15;
-  --bad: #f05264;
+  --danger: var(--bad);
+  --silver: #b8c2d4;
+  --ok: #00d68f;
+  --warn: #ffbf00;
+  --bad: #ff304f;
   --touch: 48px;
   --display: "Cinzel", Georgia, "Times New Roman", serif;
   --chamfer: 14px;
@@ -32,13 +32,13 @@
   --hex-font: 0.68rem;
   /* The neutral controls' accent (search, the dropdowns, "All games", "Any level", "Any"): a soft
      white that lights up without shouting. */
-  --soft: color-mix(in srgb, var(--text) 62%, var(--line));
+  --soft: var(--muted);
 
   /* Semantic palettes: each kind of filter has its own colours, so a colour never has to mean two
      things in one place; a label or icon always says what it is too. */
   --lv-easy: #00e05a;
   --lv-normal: #0a6cff;
-  --lv-medium: #ff8a00;
+  --lv-medium: #ff6a00;
   --lv-hard: #ff1430;
   --lv-expert: #d21cff;
   --season-1: #2e9bff;
@@ -57,8 +57,8 @@
   --cat-auction: #8038e2;
   --cat-memory: #6d25cc;
   --cat-speed: #5c16b4;
-  --mode-solo: #c9ced8;
-  --mode-multi: #e8b84a;
+  --mode-solo: #c0c8d8;
+  --mode-multi: #e5b300;
   /* The game types: cyan darkening from Main to Finals (categories: violet, stronger; seasons: a
      strong blue darkening; days: pink, light to dark). */
   --kind-main: #14e6ff;
@@ -71,16 +71,16 @@
 
   /* Inside the games (docs/design.md): named colours as neon on near-black, one seat order
      (you first, in cyan), dark boards with silver lines, cards and tiles as dark glass. */
-  --g-red: #ff4d6d;
-  --g-orange: #ff8a3d;
-  --g-yellow: #ffd23f;
-  --g-green: #3ddc84;
-  --g-cyan: #22d3ee;
-  --g-blue: #4d8dff;
-  --g-purple: #a855f7;
-  --g-pink: #ff5cc8;
-  --g-white: #e8ebf3;
-  --g-black: #2a2738;
+  --g-red: #ff1744;
+  --g-orange: #ff7900;
+  --g-yellow: #ffd500;
+  --g-green: #00e676;
+  --g-cyan: #00dfff;
+  --g-blue: #2979ff;
+  --g-purple: #963cff;
+  --g-pink: #ff2dab;
+  --g-white: #f4f5ff;
+  --g-black: #222330;
   --seat-0: var(--g-cyan);
   --seat-1: var(--g-purple);
   --seat-2: var(--g-pink);
@@ -1541,24 +1541,15 @@ a.btn {
   text-shadow: 0 0 8px color-mix(in srgb, var(--cyan) 60%, transparent);
 }
 
-/* In Hungarian a name gets its Hungarian one under it, in brackets and smaller. */
-.title-hu,
-.name-hu {
+/* In Hungarian the page title gets its Hungarian one under it, in brackets and smaller. */
+.title-hu {
   display: block;
   font-family: inherit;
   font-weight: 400;
   color: var(--muted);
   letter-spacing: 0.04em;
-}
-
-.title-hu {
   font-size: 0.45em;
   margin-top: 4px;
-}
-
-.name-hu {
-  font-size: 0.72em;
-  font-family: system-ui, sans-serif;
 }
 
 .topnav a {
