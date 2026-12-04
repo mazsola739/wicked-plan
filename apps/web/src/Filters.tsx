@@ -85,13 +85,13 @@ export const FILTERS: { key: keyof Filter; label: string; options: [string, stri
 export const activeCount = (filter: Filter): number =>
   [...FILTERS.map((x) => x.key), ...SHOW_PICKS.map((p) => p.key)].filter((k) => filter[k] !== 'all').length;
 
-/** The owner's neon icons for the types, levels and categories (assets/ui-icons). */
-export const UI_ICONS = import.meta.glob<string>('./assets/ui-icons/*.webp', { eager: true, import: 'default' });
-export const uiIcon = (name: string) => UI_ICONS[`./assets/ui-icons/${name}.webp`];
+/** The owner's line icons for the filters (assets/ui-icons, one SVG each). */
+export const UI_ICONS = import.meta.glob<string>('./assets/ui-icons/*.svg', { eager: true, import: 'default' });
+export const uiIcon = (name: string) => UI_ICONS[`./assets/ui-icons/${name}.svg`];
 
 /** A UI icon drawn in its button's colour: the art is the mask, the colour comes from CSS. */
 export function UiIcon({ name, className }: { name: string; className?: string }) {
-  return <span className={className} aria-hidden="true" style={{ '--icon': `url(${uiIcon(name)})` } as CSSProperties} />;
+  return <span className={className} aria-hidden="true" style={{ '--icon': `url("${uiIcon(name)}")` } as CSSProperties} />;
 }
 
 export function Filters({ open, filter, onChange }: { open: boolean; filter: Filter; onChange: (f: Filter) => void }) {

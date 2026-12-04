@@ -66,9 +66,9 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   to their group of cards; a type with no game left after the filters is grey and disabled. The
   sidebar's game list is A to Z.
   Metal Cast Puzzle, Rising Water Well and Unknown Language are not in the article and have none.
-- **Filter icons** (the owner's art, 2026-11-26): neon icons for the seven types, five levels,
+- **Filter icons** (the owner's art, line icons since 2026-12-04): icons for the seven types, five levels,
   seven categories and the two player modes (solo, multiplayer),
-  `assets/ui-icons/<kind|level|category|mode>-<id>.webp` (128 px, transparent), named by the ids
+  `assets/ui-icons/<kind|level|category|mode>-<id>.svg` (64-unit SVG, levels as 1 to 5 stars), named by the ids
   the code uses. Each card shows them as **badges**: hexagons like icon roundels, one size on every card, sized from the card's width so the most a card has (six) fill one row
   on the line between its picture and its text, half over the picture, at the left; only the edge carries
   the group's colour (the inside is neutral dark), and over the card the edge lights up
@@ -79,8 +79,8 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   neutral "all"/"any" ones), so the filters are the key to the cards' badges; a chip's icon is at 80% at rest and full,
   a touch brighter (110%), when the chip lights up or is chosen. Every such icon is drawn in its
   button's (or badge's) one colour: the art's shape is a CSS mask and the accent paints it; a
-  disabled chip's icon is grey (#66677D). The Season and Day dropdowns show the owner's neon season and
-  day icons (`assets/ui-icons/season-n.webp`, `day-n.webp`, in their own colours) in place of the dot,
+  disabled chip's icon is grey (#66677D). The Season and Day dropdowns show the owner's season and
+  day icons (`assets/ui-icons/season-n.svg`, 1 to 3 cards, `day-n.svg`, a sun with n rays lit, in their own colours) in place of the dot,
   on the trigger and on each row; "Any" keeps its empty ring.
 - **Game icons** (the owner's art, 2026-11-23; two sets since 2026-11-26): two icons per game,
   256 px, transparent, shown by `GameIcon.tsx`, loaded only when in view. The metal set
