@@ -23,8 +23,8 @@ mean a detail can be wrong; check the **Gaps** list of a section before relying 
 | [Balance Mancala](colour-mancala.md) | S2 D5 | [rules](../games/colour-mancala.md) |
 | [Big Small](big-or-small.md) | S2 D7 | [rules](../games/big-or-small.md) |
 | [Blind Gomoku](blind-gomoku.md) | S1 D5, S1 D6 | [rules](../games/blind-gomoku.md) |
-| [Card Janggi](card-janggi.md) | S3 D7 | none |
-| [Color Link](color-link.md) | S3 D7 | none |
+| [Card Janggi](card-janggi.md) | S3 D7 | [rules](../games/card-janggi.md) |
+| [Color Link](color-link.md) | S3 D7 | [rules](../games/color-link.md) |
 | [Cooperative Puzzle](spinning-puzzle-wheel.md) | S1 D1 | [rules](../games/spinning-puzzle-wheel.md) |
 | [Count the Cubes](count-the-cubes.md) | S3 D1 | [rules](../games/count-the-cubes.md) |
 | [Count the Rectangles](count-the-rectangles.md) | S3 D1, S3 D5 | [rules](../games/count-the-rectangles.md) |
@@ -34,17 +34,17 @@ mean a detail can be wrong; check the **Gaps** list of a section before relying 
 | [Either Or](either-or.md) | S3 D1 | [rules](../games/either-or.md) |
 | [Equation High-Low](equation-hi-lo.md) | S1 D6 | [rules](../games/equation-hi-lo.md) |
 | [Equation Pyramid](equation-target.md) | S2 D6 | [rules](../games/equation-target.md) |
-| [Equation Traffic Light](equation-traffic-light.md) | S3 D7 | none |
-| [Flags Around the World](flags-around-the-world.md) | S3 D5 | none |
+| [Equation Traffic Light](equation-traffic-light.md) | S3 D7 | [rules](../games/equation-traffic-light.md) |
+| [Flags Around the World](flags-around-the-world.md) | S3 D5 | [rules](../games/flags-around-the-world.md) |
 | [Four Player Three in a Row](hidden-fourth-player.md) | S1 D6 | [rules](../games/hidden-fourth-player.md) |
 | [Fragments of Memory](memory-scene-quiz.md) | S1 D2 | [rules](../games/memory-scene-quiz.md) |
 | [Gem Black Market](jewel-black-market.md) | S3 D3 | [rules](../games/jewel-black-market.md) |
-| [Gradation](gradation.md) | S3 D6 | none |
+| [Gradation](gradation.md) | S3 D6 | [rules](../games/gradation.md) |
 | [Halloween Monster](monster-alliance.md) | S2 D3 | [rules](../games/monster-alliance.md) |
 | [Heavy 13](heavy-13.md) | S3 D1 | [rules](../games/heavy-13.md) |
 | [Hexagon](hexagon.md) | S1 D7 | [rules](../games/hexagon.md) |
-| [Hidden Word](hidden-word.md) | S3 D5 | none |
-| [Hit, Stay](hit-stay.md) | S3 D6 | none |
+| [Hidden Word](hidden-word.md) | S3 D5 | [rules](../games/hidden-word.md) |
+| [Hit, Stay](hit-stay.md) | S3 D6 | [rules](../games/hit-stay.md) |
 | [Lay the Grass](lay-the-grass.md) | S3 D1 | [rules](../games/lay-the-grass.md) |
 | [Laying Grass](polyomino-territory.md) | S1 D5 | [rules](../games/polyomino-territory.md) |
 | [Loop Fence Puzzle](fence-building.md) | S3 D3 | [rules](../games/fence-building.md) |
@@ -55,7 +55,7 @@ mean a detail can be wrong; check the **Gaps** list of a section before relying 
 | [Nine Men's Morris](nine-mens-morris.md) | S1 D7 | [rules](../games/nine-mens-morris.md) |
 | [Piece Puzzle](piece-puzzle.md) | S3 D2 | [rules](../games/piece-puzzle.md) |
 | [Piggy Bank](piggy-bank.md) | S3 D3 | [rules](../games/piggy-bank.md) |
-| [Point Gomoku](point-gomoku.md) | S3 D6 | none |
+| [Point Gomoku](point-gomoku.md) | S3 D6 | [rules](../games/point-gomoku.md) |
 | [Question and Truth](question-and-truth.md) | S2 D7 | [rules](../games/question-and-truth.md) |
 | [Remove One](minus-one.md) | S2 D1 | [rules](../games/minus-one.md) |
 | [Rising Water Well](rising-water-well.md) | S2 D2, S2 D3 | [rules](../games/rising-water-well.md) |
@@ -70,7 +70,7 @@ mean a detail can be wrong; check the **Gaps** list of a section before relying 
 | [The Knight's Tour](knights-tour.md) | S2 D2 | [rules](../games/knights-tour.md) |
 | [The Virus Game](virus-game.md) | S1 D1 | [rules](../games/virus-game.md) |
 | [Time Auction](time-auction.md) | S2 D2 | [rules](../games/time-auction.md) |
-| [Tower of Equations](tower-of-equations.md) | S3 D5 | none |
+| [Tower of Equations](tower-of-equations.md) | S3 D5 | [rules](../games/tower-of-equations.md) |
 | [Treasure Island](treasure-island.md) | S2 D4 | [rules](../games/treasure-island.md) |
 | [Triple Dice](dice-prediction.md) | S2 D4 | [rules](../games/dice-prediction.md) |
 | [Unknown](hidden-rules-race.md) | S2 D2 | [rules](../games/hidden-rules-race.md) |

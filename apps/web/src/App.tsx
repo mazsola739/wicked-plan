@@ -3,7 +3,7 @@ import { airedOf, seasonOf, stageOf } from './aired';
 import { Dropdown } from './Dropdown';
 import { Emblem, Grin, Peeker } from './Emblem';
 import { GameIcon } from './GameIcon';
-import { GameIdContext, nameOf, useKeys } from './games/common';
+import { GameIdContext, nameOf } from './games/common';
 import { SCREENS } from './games/registry';
 import { HowToPlay, rulesHidden } from './HowTo';
 import { currentLang, gameShort, huName, setGameScope, t, useLang } from './i18n';
@@ -11,6 +11,7 @@ import { setPaused, start, stop, usePlay } from './play';
 import { Replay } from './Replay';
 import { RulesView } from './Rules';
 import { takeLeftRules, useRulesPage } from './route';
+import { Search } from './Search';
 import { Snapshot } from './Snapshot';
 import { TopBar } from './TopBar';
 import type { GameInfo, PlayerResult } from './types';
@@ -214,7 +215,7 @@ function Picker({ games }: { games: GameInfo[] }) {
                 .map((g) => (
                   <li key={g.id}>
                     <button type="button" className={`kind-${g.kind}`} onClick={() => start(g.id)}>
-                      <GameIcon id={g.id} />
+                      <GameIcon id={g.id} neon />
                       <span>{g.name}</span>
                     </button>
                   </li>
@@ -446,33 +447,6 @@ function Filters({ open, filter, onChange }: { open: boolean; filter: Filter; on
         </fieldset>
       ))}
     </div>
-  );
-}
-
-/** Searches the names and short texts; "/" jumps to it on a keyboard. */
-function Search({ value, onChange }: { value: string; onChange: (q: string) => void }) {
-  const input = useRef<HTMLInputElement>(null);
-  useKeys((key) => {
-    if (key !== '/') return false;
-    input.current?.focus();
-    return true;
-  });
-  return (
-    <label className="search">
-      <svg className="search-icon" viewBox="0 0 24 24" aria-hidden="true">
-        <circle cx="10.5" cy="10.5" r="6.5" />
-        <path d="M15.5 15.5 L21 21" />
-      </svg>
-      <input
-        ref={input}
-        type="search"
-        value={value}
-        placeholder={t('Search games')}
-        aria-label={t('Search games')}
-        onChange={(e) => onChange(e.target.value)}
-      />
-      <kbd className="key-hint search-key">/</kbd>
-    </label>
   );
 }
 

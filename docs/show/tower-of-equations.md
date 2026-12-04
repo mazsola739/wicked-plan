@@ -1,6 +1,6 @@
 # Tower of Equations on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
+How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/tower-of-equations.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -30,7 +30,7 @@ leaves open. Index: [On the show](README.md).
 - A first to 7, survives. B survives. C eliminated.
 
 ### Differences from our version
-No rules page yet.
+Our rules page for it is [docs/games/tower-of-equations.md](../games/tower-of-equations.md); the parts marked (ours) there are our own proposals.
 
 ### Gaps
 - The block inventory, the starting stacks, the operators in play and the order of operations are not given.

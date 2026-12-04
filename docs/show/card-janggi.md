@@ -1,6 +1,6 @@
 # Card Janggi on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
+How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/card-janggi.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -36,7 +36,7 @@ Not recorded.
 Player A won game 1.
 
 ### Differences from our version
-No rules page yet.
+Our rules page for it is [docs/games/card-janggi.md](../games/card-janggi.md); the parts marked (ours) there are our own proposals.
 
 ### Gaps
 - Board size and starting positions are not given (the page points to another show's Card Chess page).

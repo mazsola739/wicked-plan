@@ -1,6 +1,6 @@
 # Color Link on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
+How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/color-link.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -27,7 +27,7 @@ Not recorded.
 Player A, who had lost game 1, won game 2: one game each.
 
 ### Differences from our version
-No rules page yet.
+Our rules page for it is [docs/games/color-link.md](../games/color-link.md); the parts marked (ours) there are our own proposals.
 
 ### Gaps
 - Board sizes and layouts are not given.

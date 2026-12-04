@@ -98,6 +98,22 @@ the trial, or win the exile matches.
 | Bagh Chal | hard | 2 | Play two boards at once: tigers on one, goats on the other. |
 | Question and Truth | medium | 2 | Spend tokens on questions to work out the opponent's secret order of 8 cards. |
 
+## Not built yet
+
+The show had games we have no digital version of. Each has a rules page of ours (parts we had to invent are marked **(ours)**), but no code and no icon yet, so they are not in the picker. How they went on the show is under Rules on the page.
+
+| Game | Type | Difficulty | Min. | In short |
+|---|---|---|---|---|
+| [Card Janggi](games/card-janggi.md) | Final duel | normal | 2 | Lay your five move cards face down, then race to capture the large piece or reach its start square. First to win 2 of 3 rounds. |
+| [Color Link](games/color-link.md) | Final duel | hard | 2 | Place coloured pieces two at a time so every colour stays joinable by a path of 6 or more squares, and call "impossible" when it no longer is. First to 3 points. |
+| [Equation Traffic Light](games/equation-traffic-light.md) | Final duel | hard | 2 | Guess the other player's secret 9-cell equation from green, yellow and red cell colours. First to solve it wins. |
+| [Flags Around the World](games/flags-around-the-world.md) | Exile | normal | 2 | Watch 10 flags flash by at one per second, then pick them out of a grid of 25 that includes look-alike decoys. |
+| [Gradation](games/gradation.md) | Prison | medium | 3 | Fill 7 shaded containers with secret ascending number cubes, then duel round by round; first to win two duels in a row wins. |
+| [Hidden Word](games/hidden-word.md) | Main | medium | 4 | Give hint words that score their similarity to your secret noun, while everyone else tries to guess it. |
+| [Hit, Stay](games/hit-stay.md) | Main | hard | 3 | Bet, hit or stay, and get closest to a dice-set limit without going over; be the last with chips. |
+| [Point Gomoku](games/point-gomoku.md) | Exile | normal | 2 | Place stones on a board and score points for every line you build; first to 15 wins. |
+| [Tower of Equations](games/tower-of-equations.md) | Prison | hard | 3 | Bid how few moves you need to stack number and operator blocks into a tower that equals the target; first to 7. |
+
 ## Categories
 
 Every game has 1 to 3 of seven categories (in its `GameInfo` as `tags`), taken from the owner's game catalogue brief

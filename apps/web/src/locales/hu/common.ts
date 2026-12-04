@@ -45,6 +45,8 @@ const hu: Locale = {
     'All rules': 'Minden szabály',
     'Play our version': 'Játszd a mi változatunkat',
     'No such page.': 'Nincs ilyen oldal.',
+    'Search rules': 'Szabályok keresése',
+    'No game matches.': 'Nincs találat.',
     'This page could not be loaded.': 'Az oldalt nem sikerült betölteni.',
     'The records are in English.': 'A leírások angolul vannak.',
     "How each game was played on The Devil's Plan, game by game, and how each season went, day by day. Pick a page.":

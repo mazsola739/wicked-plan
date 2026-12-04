@@ -1,6 +1,6 @@
 # Gradation on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
+How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/gradation.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -63,7 +63,7 @@ C was seen as the one who understood the rules best and counted the remaining nu
 - C to the final. A and B eliminated together (both listed as 13th eliminated).
 
 ### Differences from our version
-No rules page yet.
+Our rules page for it is [docs/games/gradation.md](../games/gradation.md); the parts marked (ours) there are our own proposals.
 
 ### Gaps
 - The shade names are garbled by translation ("silver" and "gray" for the two middle shades).

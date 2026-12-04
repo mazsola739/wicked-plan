@@ -1,6 +1,6 @@
 # Flags Around the World on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game.
+How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/flags-around-the-world.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -23,7 +23,7 @@ Player A was safe first, very quickly. Player B and Player C were still level th
 A and B stay; C eliminated.
 
 ### Differences from our version
-No rules page yet.
+Our rules page for it is [docs/games/flags-around-the-world.md](../games/flags-around-the-world.md); the parts marked (ours) there are our own proposals.
 
 ### Gaps
 - How 10 flags, 30 seconds, 5 correct answers, 10 options and 25 choices fit together is garbled.

@@ -8,6 +8,7 @@ import { huName, t, useLang } from './i18n';
 import { type Links, Markdown, splitTitle } from './Markdown';
 import { start } from './play';
 import { markLeftRules, rulesHref } from './route';
+import { Search } from './Search';
 import { TopBar } from './TopBar';
 import type { GameInfo } from './types';
 import './Rules.css';
@@ -16,6 +17,9 @@ const RECORDS = import.meta.glob<string>(['../../../docs/show/*.md', '!../../../
   query: '?raw',
   import: 'default',
 });
+
+/** Hungarian versions of the pages, where one is written: docs/show/hu/<id>.md. */
+const RECORDS_HU = import.meta.glob<string>('../../../docs/show/hu/*.md', { query: '?raw', import: 'default' });
 
 /** A page in the list: a game (with its icon, when it is one of ours) or a season. */
 type Entry = { id: string; name: string; kind?: string; art: boolean };
@@ -26,17 +30,17 @@ const SEASONS: Entry[] = [
   { id: 'season-3', name: 'Season 3: Dead Again', art: false },
 ];
 
-/** Games of the show that have no version here yet; they have a record page but no icon. */
+/** Games of the show that have no version here yet; they have a record page and an icon but no screen. */
 const NOT_YET: Entry[] = [
-  { id: 'card-janggi', name: 'Card Janggi', kind: 'final-duel', art: false },
-  { id: 'color-link', name: 'Color Link', kind: 'final-duel', art: false },
-  { id: 'equation-traffic-light', name: 'Equation Traffic Light', kind: 'final-duel', art: false },
-  { id: 'flags-around-the-world', name: 'Flags Around the World', kind: 'exile', art: false },
-  { id: 'gradation', name: 'Gradation', kind: 'prison', art: false },
-  { id: 'hidden-word', name: 'Hidden Word', kind: 'main', art: false },
-  { id: 'hit-stay', name: 'Hit, Stay', kind: 'main', art: false },
-  { id: 'point-gomoku', name: 'Point Gomoku', kind: 'exile', art: false },
-  { id: 'tower-of-equations', name: 'Tower of Equations', kind: 'prison', art: false },
+  { id: 'card-janggi', name: 'Card Janggi', kind: 'final-duel', art: true },
+  { id: 'color-link', name: 'Color Link', kind: 'final-duel', art: true },
+  { id: 'equation-traffic-light', name: 'Equation Traffic Light', kind: 'final-duel', art: true },
+  { id: 'flags-around-the-world', name: 'Flags Around the World', kind: 'exile', art: true },
+  { id: 'gradation', name: 'Gradation', kind: 'prison', art: true },
+  { id: 'hidden-word', name: 'Hidden Word', kind: 'main', art: true },
+  { id: 'hit-stay', name: 'Hit, Stay', kind: 'main', art: true },
+  { id: 'point-gomoku', name: 'Point Gomoku', kind: 'exile', art: true },
+  { id: 'tower-of-equations', name: 'Tower of Equations', kind: 'prison', art: true },
 ];
 
 /** A game keeps its English name; the overview and the seasons are named by the page. */
@@ -44,6 +48,7 @@ const label = (e: Entry) => (e.id === '' || e.id.startsWith('season-') ? t(e.nam
 
 export function RulesView({ page, games }: { page: string; games: GameInfo[] }) {
   useLang();
+  const [query, setQuery] = useState('');
   const entries = useMemo(
     () =>
       [...games.map((g): Entry => ({ id: g.id, name: g.name, kind: g.kind, art: true })), ...NOT_YET].sort((a, b) =>
@@ -59,6 +64,8 @@ export function RulesView({ page, games }: { page: string; games: GameInfo[] }) 
     document.querySelector('.rules-nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
   }, [page]);
   useEffect(() => markLeftRules, []);
+  const q = query.trim().toLowerCase();
+  const shown = q ? entries.filter((e) => `${e.name} ${huName(e.id) ?? ''}`.toLowerCase().includes(q)) : entries;
   const links: Links = {
     page: rulesHref,
     play: start,
@@ -69,11 +76,16 @@ export function RulesView({ page, games }: { page: string; games: GameInfo[] }) 
       <TopBar rules />
       <div className="rules-body">
         <aside className="rules-nav" aria-label={t('Rules pages')}>
-          <List page={page} entries={[{ id: '', name: 'Overview', art: false }]} />
-          <p className="label rules-group">{t('Seasons')}</p>
-          <List page={page} entries={SEASONS} />
+          <Search value={query} onChange={setQuery} label="Search rules" />
+          {!q && (
+            <>
+              <List page={page} entries={[{ id: '', name: 'Overview', art: false }]} />
+              <p className="label rules-group">{t('Seasons')}</p>
+              <List page={page} entries={SEASONS} />
+            </>
+          )}
           <p className="label rules-group">{t('Games')}</p>
-          <List page={page} entries={entries} />
+          {shown.length ? <List page={page} entries={shown} /> : <p className="muted small">{t('No game matches.')}</p>}
         </aside>
         <article className="rules-article">{!page ? <Overview /> : entry ? <Record entry={entry} links={links} /> : <Missing />}</article>
       </div>
@@ -94,7 +106,7 @@ function List({ page, entries }: { page: string; entries: Entry[] }) {
               window.location.hash = rulesHref(e.id);
             }}
           >
-            {e.art ? <GameIcon id={e.id} /> : <span className="rules-noicon" aria-hidden="true" />}
+            {e.art ? <GameIcon id={e.id} neon /> : <span className="rules-noicon" aria-hidden="true" />}
             <span>{label(e)}</span>
           </button>
         </li>
@@ -130,18 +142,21 @@ function Missing() {
 }
 
 function Record({ entry, links }: { entry: Entry; links: Links }) {
-  const [loaded, setLoaded] = useState<{ id: string; text: string | null } | null>(null);
+  const lang = useLang();
+  const [loaded, setLoaded] = useState<{ id: string; hu: boolean; text: string | null } | null>(null);
+  const loadHu = lang === 'hu' ? RECORDS_HU[`../../../docs/show/hu/${entry.id}.md`] : undefined;
+  const hu = !!loadHu;
   useEffect(() => {
     let live = true;
-    const load = RECORDS[`../../../docs/show/${entry.id}.md`];
-    const done = (text: string | null) => live && setLoaded({ id: entry.id, text });
+    const load = loadHu ?? RECORDS[`../../../docs/show/${entry.id}.md`];
+    const done = (text: string | null) => live && setLoaded({ id: entry.id, hu, text });
     if (load) load().then(done, () => done(null));
     else done(null);
     return () => {
       live = false;
     };
-  }, [entry.id]);
-  const ready = loaded?.id === entry.id;
+  }, [entry.id, loadHu, hu]);
+  const ready = loaded?.id === entry.id && loaded.hu === hu;
   const page = ready && loaded.text ? splitTitle(loaded.text) : null;
   const ours = links.playable(entry.id);
   return (
@@ -159,7 +174,7 @@ function Record({ entry, links }: { entry: Entry; links: Links }) {
           {t('Play our version')}
         </button>
       )}
-      <p className="muted small">{t('The records are in English.')}</p>
+      {!hu && <p className="muted small">{t('The records are in English.')}</p>}
       <div className="md">
         {!ready && <p className="muted">{t('Loading…')}</p>}
         {ready && !page && <p className="muted">{t('This page could not be loaded.')}</p>}
