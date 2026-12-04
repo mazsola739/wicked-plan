@@ -16,7 +16,7 @@
   --accent-2: #20e9ff;
   --cyan: #20e9ff;
   --violet: #a855f7;
-  --focus: #8deeff;
+  --focus: #ffffff;
   --danger: #f07891;
   --silver: #d7dbe4;
   --ok: #34d399;
@@ -38,36 +38,36 @@
      things in one place; a label or icon always says what it is too. */
   --lv-easy: #00e05a;
   --lv-normal: #0a6cff;
-  --lv-medium: #ffd000;
+  --lv-medium: #ff8a00;
   --lv-hard: #ff1430;
-  --lv-expert: #9d1cff;
-  --season-1: #a8dcff;
-  --season-2: #4dbbff;
-  --season-3: #0a8cff;
-  --day-1: #ffc2df;
-  --day-2: #ff94c6;
-  --day-3: #ff63ac;
-  --day-4: #f0338f;
+  --lv-expert: #d21cff;
+  --season-1: #2e9bff;
+  --season-2: #1a5fe0;
+  --season-3: #13309e;
+  --day-1: #ff9ecd;
+  --day-2: #ff7ab9;
+  --day-3: #ff55a5;
+  --day-4: #ee2e8c;
   --day-5: #c81873;
-  --day-6: #8e0b52;
-  --cat-logic: #e8d4ff;
-  --cat-strategy: #d4b0ff;
-  --cat-bluff: #c08cff;
-  --cat-social: #a855f7;
-  --cat-auction: #9333ea;
-  --cat-memory: #7e22ce;
-  --cat-speed: #6b12b8;
+  --day-6: #9a0c59;
+  --cat-logic: #cba6ff;
+  --cat-strategy: #b98aff;
+  --cat-bluff: #a66cfc;
+  --cat-social: #9450f2;
+  --cat-auction: #8038e2;
+  --cat-memory: #6d25cc;
+  --cat-speed: #5c16b4;
   --mode-solo: #c9ced8;
   --mode-multi: #e8b84a;
-  /* The game types: cyan, stronger from Main to Finals (categories: violet, stronger; seasons: light
-     blue, stronger; days: pink, light to dark). */
-  --kind-main: #c2f8ff;
-  --kind-mini: #92f2ff;
-  --kind-team: #5cedff;
-  --kind-prison: #20e9ff;
-  --kind-hidden: #00d0f2;
-  --kind-exile: #00b2de;
-  --kind-final: #0092c8;
+  /* The game types: cyan darkening from Main to Finals (categories: violet, stronger; seasons: a
+     strong blue darkening; days: pink, light to dark). */
+  --kind-main: #14e6ff;
+  --kind-mini: #00c8e4;
+  --kind-team: #00aac8;
+  --kind-prison: #008dac;
+  --kind-hidden: #007e9c;
+  --kind-exile: #006b88;
+  --kind-final: #005874;
 
   /* Inside the games (docs/design.md): named colours as neon on near-black, one seat order
      (you first, in cyan), dark boards with silver lines, cards and tiles as dark glass. */
@@ -640,6 +640,26 @@ h2 {
   left: 14px;
 }
 
+/* A season or a day has its neon icon (assets/ui-icons/season-n, day-n) in place of the dot. */
+.pick-icon {
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  width: 30px;
+  height: 30px;
+  margin-top: -15px;
+  pointer-events: none;
+}
+
+.pick:has(.pick-icon) {
+  padding-left: 46px;
+}
+
+.dropdown-option:has(.pick-icon) {
+  min-height: 40px;
+  padding-left: 48px;
+}
+
 .pick.season-1,
 .pick.season-2,
 .pick.season-3,
@@ -683,7 +703,8 @@ h2 {
 }
 
 .aired-season {
-  color: var(--season, var(--muted));
+  /* Brightened like the days: the darker season blues are too dim for small text on a card. */
+  color: color-mix(in srgb, var(--season, var(--muted)) 70%, var(--text));
 }
 
 .aired-stage[class*="day-"] {
@@ -1322,8 +1343,9 @@ h2 {
   }
 
   .clear-all:hover {
-    border-color: var(--cyan);
-    background: color-mix(in srgb, var(--cyan) 10%, transparent);
+    --edge: var(--text);
+    --fill: color-mix(in srgb, var(--soft) 12%, var(--panel));
+    color: var(--text);
   }
 
   .chip:hover:not(:disabled) .chip-icon {
@@ -1694,23 +1716,37 @@ a.btn {
 }
 
 /* Back to all the games: a quiet "× Clear all" beside the count, lit cyan under the mouse. */
+/* A small hexagon in the neutral controls' soft white (edge = background, fill = ::before). */
 .clear-all {
+  --edge: var(--soft);
+  --fill: var(--panel);
+  position: relative;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   gap: 6px;
   min-height: 32px;
-  padding: 0 10px;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  background: none;
-  color: var(--cyan);
+  padding: 0 18px;
+  border: none;
+  background: var(--edge);
+  clip-path: polygon(10px 0, calc(100% - 10px) 0, 100% 50%, calc(100% - 10px) 100%, 10px 100%, 0 50%);
+  color: color-mix(in srgb, var(--text) 80%, var(--panel));
   font: inherit;
   letter-spacing: inherit;
   text-transform: inherit;
   cursor: pointer;
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease;
+    background-color 160ms ease,
+    color 160ms ease;
+}
+
+.clear-all::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  z-index: -1;
+  background: var(--fill);
+  clip-path: inherit;
 }
 
 .clear-all svg {
@@ -1723,8 +1759,8 @@ a.btn {
 }
 
 .clear-all:focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 2px;
+  --edge: var(--focus);
+  outline: none;
 }
 
 /* Under the count: one button per type of game, in its colour, that jumps to its group of cards.
@@ -2106,7 +2142,7 @@ a.btn {
   border: none;
   background: var(--edge);
   clip-path: polygon(8px 0, calc(100% - 8px) 0, 100% 50%, calc(100% - 8px) 100%, 8px 100%, 0 50%);
-  color: color-mix(in srgb, var(--chip) 80%, var(--text));
+  color: color-mix(in srgb, var(--chip) 60%, var(--text));
   font-size: var(--hex-font);
   font-weight: 700;
   text-transform: uppercase;

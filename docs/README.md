@@ -6,7 +6,7 @@ Add a row here for every new page.
 | Page | About |
 |---|---|
 | [Design](design.md) | the main plan: a game picker page, bots, milestones, open questions |
-| [Game catalogue](games.md) | all 51 playable games by type, in short, and 9 show games not built yet |
+| [Game catalogue](games.md) | all 60 playable games by type, in short |
 | [On the show](show/README.md) | how each game went on TV: a page per game and per season (index of its own) |
 | [Dev tools](dev.md) | commands, phone testing through a tunnel, pre-commit, Biome, agents |
 | [Zoo](games/animal-tile-auction.md) | rules page |
@@ -60,12 +60,12 @@ Add a row here for every new page.
 | [Wall Go](games/wall-territory.md) | rules page |
 | [Scale Game](games/weight-balance-puzzle.md) | rules page |
 | [Word Tower](games/word-block-tower.md) | rules page |
-| [Card Janggi](games/card-janggi.md) | rules page (not built yet) |
-| [Color Link](games/color-link.md) | rules page (not built yet) |
-| [Equation Traffic Light](games/equation-traffic-light.md) | rules page (not built yet) |
-| [Flags Around the World](games/flags-around-the-world.md) | rules page (not built yet) |
-| [Gradation](games/gradation.md) | rules page (not built yet) |
-| [Hidden Word](games/hidden-word.md) | rules page (not built yet) |
-| [Hit, Stay](games/hit-stay.md) | rules page (not built yet) |
-| [Point Gomoku](games/point-gomoku.md) | rules page (not built yet) |
-| [Tower of Equations](games/tower-of-equations.md) | rules page (not built yet) |
+| [Card Janggi](games/card-janggi.md) | rules page |
+| [Color Link](games/color-link.md) | rules page |
+| [Equation Traffic Light](games/equation-traffic-light.md) | rules page |
+| [Flags Around the World](games/flags-around-the-world.md) | rules page |
+| [Gradation](games/gradation.md) | rules page |
+| [Hidden Word](games/hidden-word.md) | rules page |
+| [Hit, Stay](games/hit-stay.md) | rules page |
+| [Point Gomoku](games/point-gomoku.md) | rules page |
+| [Tower of Equations](games/tower-of-equations.md) | rules page |

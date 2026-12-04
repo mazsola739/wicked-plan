@@ -1,6 +1,7 @@
 # Tower of Equations
 
-Prison match, 3 seats (you + 2 bots). Not built yet: no code (the icons exist).
+Prison match, 3 seats (you + 2 bots). Code: `crates/rules/src/games/tower_of_equations.rs`,
+screen: `apps/web/src/games/TowerOfEquations.tsx`.
 
 ## How to play
 

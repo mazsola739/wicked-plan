@@ -1,6 +1,7 @@
 # Color Link
 
-Final duel for 2 players (you and one bot). Not built yet: no code (the icons exist).
+Final duel for 2 players (you and one bot). Code: `crates/rules/src/games/color_link.rs`,
+screen: `apps/web/src/games/ColorLink.tsx`.
 
 ## How to play
 
@@ -52,5 +53,6 @@ Two seats: you (seat 0) and one bot. Public: the whole board is open, no hidden 
   is left (or when the search finds none within its limit and the position is tight, with a small mistake
   chance on higher difficulty). Proofs come from the same search.
 - **Replay moments:** a declaration that fails ("Proof made it"), a declaration that wins a round, and a proof
-  that uses all squares but one. Rare.
+  that uses all squares but one, each only in the round that decides the game (almost every round ends
+  with a declaration, so this keeps them rare).
 - **Difficulty:** 4. **Tags:** `logic-puzzles`, `strategy-territory`.

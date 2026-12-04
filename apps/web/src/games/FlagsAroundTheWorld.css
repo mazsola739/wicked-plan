@@ -1,0 +1,114 @@
+.faw-show {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.faw-flag {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: 2px;
+  outline: 1px solid color-mix(in srgb, var(--silver) 30%, transparent);
+}
+
+.faw-flag.big {
+  max-width: min(100%, 60dvh);
+  border-radius: 6px;
+}
+
+.faw-flag.flash {
+  animation: faw-in 0.12s ease-out;
+}
+
+@keyframes faw-in {
+  from {
+    opacity: 0.2;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.faw-blank {
+  display: grid;
+  place-items: center;
+  background: var(--board);
+  color: var(--muted);
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.faw-caption {
+  margin: 0;
+  text-align: center;
+}
+
+.faw-grid {
+  display: grid;
+  gap: 4px;
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.faw-cell {
+  display: grid;
+  place-items: center;
+  min-height: 48px;
+  padding: 4px;
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: var(--board);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.faw-cell:disabled {
+  cursor: default;
+}
+
+@media (hover: hover) {
+  .faw-cell:hover:not(:disabled) {
+    border-color: var(--board-line);
+  }
+}
+
+.faw-cell.cursor {
+  border-color: var(--cyan);
+}
+
+.faw-cell.marked {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 30%, var(--board));
+}
+
+.faw-cell.hit {
+  border-color: var(--ok);
+  background: color-mix(in srgb, var(--ok) 25%, var(--board));
+}
+
+.faw-cell.wrong {
+  border-color: var(--bad);
+  background: color-mix(in srgb, var(--bad) 25%, var(--board));
+}
+
+.faw-cell.missed {
+  border-color: var(--g-yellow);
+  border-style: dashed;
+}
+
+.faw-seats li {
+  gap: 8px;
+}
+
+.faw-seats li > span:first-child {
+  flex: 1;
+}
+
+.faw-last {
+  color: var(--ok);
+}

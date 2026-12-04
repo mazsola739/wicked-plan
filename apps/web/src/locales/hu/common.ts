@@ -20,8 +20,8 @@ const hu: Locale = {
     "Inspired by the Netflix show The Devil's Plan. An unofficial fan project.":
       "A Netflix The Devil's Plan című műsora ihlette. Nem hivatalos rajongói projekt.",
     'Pick a game': 'Válassz játékot',
-    'Fifty-one puzzles, bluffs and duels, from a two-minute count to a long game of alliances.':
-      'Ötvenegy rejtvény, blöff és párbaj, a kétperces számolástól a hosszú szövetségi játékig.',
+    'Sixty puzzles, bluffs and duels, from a two-minute count to a long game of alliances.':
+      'Hatvan rejtvény, blöff és párbaj, a kétperces számolástól a hosszú szövetségi játékig.',
     'Read the brief': 'Olvasd el az eligazítást',
     'Every game opens with a one-minute How to play. The clock waits while you read.':
       'Minden játék egy egyperces szabályismertetővel kezdődik. Amíg olvasol, az óra áll.',

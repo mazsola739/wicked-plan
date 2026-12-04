@@ -1,0 +1,126 @@
+.pg-board {
+  display: grid;
+  gap: 2px;
+  width: 100%;
+  aspect-ratio: 1;
+  padding: 5px;
+  border-radius: 12px;
+  background: var(--board);
+  border: 1px solid var(--line);
+}
+
+.pg-sq {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 4px;
+  padding: 0;
+  background: var(--board);
+  box-shadow: inset 0 0 0 1px var(--board-line);
+  cursor: pointer;
+}
+
+.pg-sq:disabled {
+  cursor: default;
+}
+
+.pg-sq.cursor {
+  outline: 2px solid var(--accent);
+  outline-offset: -2px;
+}
+
+.pg-sq.lit {
+  background: color-mix(in srgb, var(--accent-2) 30%, var(--board));
+}
+
+.pg-sq.last {
+  box-shadow: inset 0 0 0 2px var(--silver);
+}
+
+.pg-stone {
+  display: inline-block;
+  width: 78%;
+  height: 78%;
+  border-radius: 50%;
+}
+
+.pg-stone.dark {
+  background: var(--g-black);
+  box-shadow: inset 0 0 0 2px var(--silver);
+}
+
+.pg-stone.light {
+  background: radial-gradient(circle at 35% 30%, var(--g-white), var(--silver));
+}
+
+.pg-stone.ghost {
+  background: color-mix(in srgb, var(--silver) 25%, transparent);
+}
+
+.pg-scores {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.pg-seat {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+}
+
+.pg-seat.on {
+  border-color: var(--accent);
+}
+
+.pg-seat .pg-stone {
+  width: 16px;
+  height: 16px;
+}
+
+.pg-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.pg-pts {
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.pg-bar {
+  grid-column: 1 / -1;
+  height: 4px;
+  border-radius: 2px;
+  background: var(--line);
+  overflow: hidden;
+}
+
+.pg-bar > span {
+  display: block;
+  height: 100%;
+  background: var(--accent-2);
+  transition: width 0.3s;
+}
+
+@media (min-width: 720px) {
+  .pg-board {
+    max-width: min(100%, 66vh);
+    margin: 0 auto;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .pg-sq:hover:not(:disabled) {
+    filter: brightness(1.12);
+  }
+}

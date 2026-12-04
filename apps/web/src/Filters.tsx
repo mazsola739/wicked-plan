@@ -104,7 +104,12 @@ export function Filters({ open, filter, onChange }: { open: boolean; filter: Fil
             label={t(p.label)}
             value={filter[p.key]}
             align={i === 0 ? 'left' : 'right'}
-            options={p.options.map(([value, label]) => ({ value, label: t(label), tint: tint(p.key, value) }))}
+            options={p.options.map(([value, label]) => ({
+              value,
+              label: t(label),
+              tint: tint(p.key, value),
+              icon: value === 'all' ? undefined : uiIcon(tint(p.key, value)),
+            }))}
             onChange={(value) => onChange({ ...filter, [p.key]: value })}
           />
         ))}

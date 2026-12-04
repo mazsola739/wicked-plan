@@ -1,6 +1,7 @@
 # Gradation
 
-Duel game with a hidden line-up, 3 seats (you and two bots). Not built yet: no code (the icons exist).
+Duel game with a hidden line-up, 3 seats (you and two bots). Code: `crates/rules/src/games/gradation.rs`,
+screen: `apps/web/src/games/Gradation.tsx`.
 Show page: [Gradation on the show](../show/gradation.md). Parts marked **(ours)** are our own
 proposals where the show source leaves a gap.
 

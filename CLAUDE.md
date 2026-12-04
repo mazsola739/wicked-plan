@@ -16,12 +16,11 @@ Chat with the user in Hungarian.
 ## Source documents
 
 - **`docs/design.md`: the main plan**: decisions, milestones, open questions.
-- **`docs/games.md`: the game catalogue** (51 games, by type).
+- **`docs/games.md`: the game catalogue** (60 games, by type).
 - `docs/games/<game-id>.md`: one rules page per game; the page is the spec, write it first.
 - `docs/show/<id>.md`: how each game went on the show (60 games, 3 seasons), shown on the page under
-  Rules; a new page there needs its id in `NOT_YET` of `Rules.tsx` if we have no version of the game.
-  `docs/show/hu/<id>.md` is its Hungarian version (same links); change both together. The nine games
-  with no version here yet have a rules page of ours in `docs/games/` too (their own parts marked **(ours)**).
+  Rules (every one of the 60 games has a version here).
+  `docs/show/hu/<id>.md` is its Hungarian version (same links); change both together.
 - `docs/dev.md`: dev tools (tunnel, pre-commit, Biome, agents).
 
 When a rule or number changes, change it in the docs first, then the code.

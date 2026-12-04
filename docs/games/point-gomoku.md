@@ -1,6 +1,7 @@
 # Point Gomoku
 
-Exile match, 2 seats (you against a bot). Not built yet: no code (the icons exist).
+Exile match, 2 seats (you against a bot). Code: `crates/rules/src/games/point_gomoku.rs`,
+screen: `apps/web/src/games/PointGomoku.tsx`.
 
 The source gives no rules at all (only that the winner returned with strong moves), so everything below beyond the name, the two players and one winner is **(ours)**.
 

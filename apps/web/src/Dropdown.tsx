@@ -1,11 +1,15 @@
 // A dropdown in the page's own look (docs/design.md, Filter buttons): the closed trigger is a
-// hexagon like the chips, with the chosen value's colour as a small dot; the open list is a dark
-// panel with a dot per row, a tick on the chosen row and a quiet dark hover. It follows the listbox
+// hexagon like the chips, with the chosen value's icon (or its colour as a small dot); the open list
+// is a dark panel with an icon or a dot per row, a tick on the chosen row and a quiet dark hover. It follows the listbox
 // pattern: Enter, Space or Down opens it; Up/Down/Home/End move; Enter picks; Esc or Tab closes.
 
 import { useEffect, useId, useRef, useState } from 'react';
 
-export type DropdownOption = { value: string; label: string; tint: string };
+export type DropdownOption = { value: string; label: string; tint: string; icon?: string };
+
+/** A row's mark: its neon icon when it has one, else the dot in its colour. */
+const Mark = ({ icon }: { icon?: string }) =>
+  icon ? <img className="pick-icon" src={icon} alt="" /> : <i className="pick-dot" aria-hidden="true" />;
 
 export function Dropdown({
   label,
@@ -110,7 +114,7 @@ export function Dropdown({
           }
         }}
       >
-        <i className="pick-dot" aria-hidden="true" />
+        <Mark icon={chosen?.icon} />
         <span id={`${id}-value`} className="pick-value">
           {chosen?.label}
         </span>
@@ -137,7 +141,7 @@ export function Dropdown({
               onPointerEnter={() => setActive(i)}
               onClick={() => pick(o.value)}
             >
-              <i className="pick-dot" aria-hidden="true" />
+              <Mark icon={o.icon} />
               <span>{o.label}</span>
               {o.value === value && (
                 <svg className="dropdown-tick" viewBox="0 0 16 16" aria-hidden="true">

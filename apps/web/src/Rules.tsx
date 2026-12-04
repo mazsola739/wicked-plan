@@ -32,32 +32,6 @@ const SEASONS: Entry[] = [
   { id: 'season-3', name: 'Season 3: Dead Again', art: false },
 ];
 
-/** Games of the show that have no version here yet: a record page, a rules page of ours and an icon,
-    but no screen. Their numbers are those of their rules pages (docs/games/<id>.md). */
-const NOT_YET: GameInfo[] = [
-  game('card-janggi', 'Card Janggi', 'final-duel', 'medium', 2, 2, ['strategy-territory', 'bluff-deduction']),
-  game('color-link', 'Color Link', 'final-duel', 'hard', 2, 2, ['logic-puzzles', 'strategy-territory']),
-  game('equation-traffic-light', 'Equation Traffic Light', 'final-duel', 'hard', 2, 2, ['logic-puzzles', 'bluff-deduction']),
-  game('flags-around-the-world', 'Flags Around the World', 'exile', 'normal', 2, 4, ['memory-observation', 'speed-risk']),
-  game('gradation', 'Gradation', 'prison', 'medium', 3, 3, ['bluff-deduction', 'strategy-territory']),
-  game('hidden-word', 'Hidden Word', 'main', 'medium', 4, 6, ['bluff-deduction', 'speed-risk']),
-  game('hit-stay', 'Hit, Stay', 'main', 'hard', 3, 5, ['bluff-deduction', 'speed-risk']),
-  game('point-gomoku', 'Point Gomoku', 'exile', 'normal', 2, 2, ['strategy-territory']),
-  game('tower-of-equations', 'Tower of Equations', 'prison', 'hard', 3, 3, ['logic-puzzles', 'speed-risk']),
-];
-
-function game(
-  id: string,
-  name: string,
-  kind: string,
-  difficulty: GameInfo['difficulty'],
-  minPlayers: number,
-  maxPlayers: number,
-  tags: string[],
-): GameInfo {
-  return { id, name, kind, difficulty, tags, minPlayers, maxPlayers, short: '' };
-}
-
 /** A game keeps its English name; the overview and the seasons are named by the page. */
 const label = (e: Entry) => (e.id === '' || e.id.startsWith('season-') ? t(e.name) : e.name);
 
@@ -66,7 +40,7 @@ export function RulesView({ page, games }: { page: string; games: GameInfo[] }) 
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState<Filter>(ANY);
   const [kind, setKind] = useState('all');
-  const entries = useMemo(() => [...games, ...NOT_YET].sort((a, b) => a.name.localeCompare(b.name, 'en')), [games]);
+  const entries = useMemo(() => [...games].sort((a, b) => a.name.localeCompare(b.name, 'en')), [games]);
   const entry = [...SEASONS, ...entries.map(toEntry)].find((e) => e.id === page);
   // Each page opens at the top, and the list shows where you are.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on purpose whenever the page changes

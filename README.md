@@ -1,6 +1,6 @@
 # Wicked Plan
 
-**51 puzzles and party games in your browser**: solo puzzles, and games for several players against
+**60 puzzles and party games in your browser**: solo puzzles, and games for several players against
 bots. An unofficial fan project, inspired by the Netflix show _The Devil's Plan_.
 
 **Live:** <https://mazsola739.github.io/wicked-plan/> · **Portfolio:** <https://mazsola739.github.io/mazsola739/>
@@ -11,7 +11,7 @@ bots. An unofficial fan project, inspired by the Netflix show _The Devil's Plan_
 
 ## Features
 
-- **51 games** in seven kinds: main games, mini games, team games, prison games, hidden games,
+- **60 games** in seven kinds: main games, mini games, team games, prison games, hidden games,
   exile games and final duels. Bluffing, bidding, memory, logic, numbers, words, hidden roles.
 - **Bots** take the other seats and play sensibly, not at random.
 - **How to play** arrives as a transmission from the Observer, the hooded host who watches you

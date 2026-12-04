@@ -1,6 +1,7 @@
 # Hit, Stay
 
-Main match, 3–5 seats (on the page: you + 3 bots). Not built yet: no code (the icons exist).
+Main match, 3–5 seats (on the page: you + 3 bots). Code: `crates/rules/src/games/hit_stay.rs`,
+screen: `apps/web/src/games/HitStay.tsx`.
 
 ## How to play
 

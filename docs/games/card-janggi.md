@@ -1,6 +1,7 @@
 # Card Janggi
 
-Final duel for 2 players (you and one bot). Not built yet: no code (the icons exist).
+Final duel for 2 players (you and one bot). Code: `crates/rules/src/games/card_janggi.rs`, screen:
+`apps/web/src/games/CardJanggi.tsx`.
 
 ## How to play
 

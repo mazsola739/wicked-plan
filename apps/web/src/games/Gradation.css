@@ -1,0 +1,185 @@
+/* The four shades of the containers, from the dark ends to the white middle. */
+.gradation-dark {
+  --shade: #17161f;
+  --ink: #f1f0fa;
+}
+
+.gradation-mid {
+  --shade: #55536a;
+  --ink: #f1f0fa;
+}
+
+.gradation-light {
+  --shade: #a9a7bb;
+  --ink: #0d0c14;
+}
+
+.gradation-white {
+  --shade: #f6f5fc;
+  --ink: #0d0c14;
+}
+
+.gradation-box {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 30px;
+  height: 30px;
+  padding: 0 4px;
+  border-radius: 6px;
+  border: 1px solid var(--glass-edge);
+  background: var(--shade);
+  color: var(--ink);
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  vertical-align: middle;
+}
+
+.gradation-row {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+button.gradation-slot {
+  height: 64px;
+  min-width: 0;
+  border-radius: 10px 10px 14px 14px;
+  border: 2px solid var(--glass-edge);
+  font-size: 1.4rem;
+  cursor: pointer;
+}
+
+button.gradation-slot:disabled {
+  cursor: default;
+}
+
+button.gradation-slot.used {
+  opacity: 0.25;
+}
+
+button.gradation-slot.sel {
+  outline: 3px solid var(--cyan);
+  outline-offset: 2px;
+}
+
+button.gradation-slot:not(:disabled):hover,
+button.gradation-slot:not(:disabled):focus-visible {
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
+}
+
+.gradation-fill {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.gradation-check {
+  margin: 0;
+}
+
+.gradation-check.ok {
+  color: var(--ok);
+}
+
+.gradation-check.bad {
+  color: var(--bad);
+}
+
+.gradation-supply {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.gradation-cube {
+  min-height: var(--touch);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+}
+
+.gradation-left {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  color: var(--muted);
+  min-height: 0.7rem;
+}
+
+.gradation-duel {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+
+.gradation-side {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px;
+  border-radius: 10px;
+  background: var(--panel-2);
+}
+
+.gradation-name {
+  display: flex;
+  align-items: baseline;
+  gap: 4px;
+}
+
+.gradation-name .score {
+  margin-left: auto;
+}
+
+.gradation-left-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  min-height: 22px;
+}
+
+.gradation-mini {
+  width: 16px;
+  height: 22px;
+  border-radius: 4px;
+  border: 1px solid var(--glass-edge);
+  background: var(--shade);
+}
+
+.gradation-pending {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.gradation-pending .gradation-box {
+  min-width: 40px;
+  height: 40px;
+  font-size: 1.2rem;
+}
+
+.gradation-rounds,
+.gradation-duels {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.gradation-rounds li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.gradation-won {
+  color: var(--ok);
+  font-weight: 700;
+}

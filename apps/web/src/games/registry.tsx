@@ -7,6 +7,8 @@ import AuctionBingo from './AuctionBingo';
 import BigOrSmall from './BigOrSmall';
 import BlindGomoku from './BlindGomoku';
 import { HexagonGame, KnightGame, MagicGame } from './BoardGames';
+import CardJanggi from './CardJanggi';
+import ColorLink from './ColorLink';
 import ColourCountBluff from './ColourCountBluff';
 import ColourMancala from './ColourMancala';
 import type { ScreenProps } from './common';
@@ -14,11 +16,16 @@ import DicePrediction from './DicePrediction';
 import DuplicatePhotoBuzzer from './DuplicatePhotoBuzzer';
 import EitherOr from './EitherOr';
 import EquationHiLo from './EquationHiLo';
+import EquationTrafficLight from './EquationTrafficLight';
 import FenceBuilding from './FenceBuilding';
 import FindTheDifferences from './FindTheDifferences';
+import FlagsAroundTheWorld from './FlagsAroundTheWorld';
+import Gradation from './Gradation';
 import Heavy13 from './Heavy13';
 import HiddenFourthPlayer from './HiddenFourthPlayer';
 import HiddenRulesRace from './HiddenRulesRace';
+import HiddenWord from './HiddenWord';
+import HitStay from './HitStay';
 import JewelBlackMarket from './JewelBlackMarket';
 import LayTheGrass from './LayTheGrass';
 import MemoryPoker from './MemoryPoker';
@@ -30,6 +37,7 @@ import MysteryStockMarket from './MysteryStockMarket';
 import NineMensMorris from './NineMensMorris';
 import PiecePuzzle from './PiecePuzzle';
 import PiggyBank from './PiggyBank';
+import PointGomoku from './PointGomoku';
 import PolyominoTerritory from './PolyominoTerritory';
 import QuestionAndTruth from './QuestionAndTruth';
 import { CubesGame, EquationGame, RectanglesGame } from './QuizGames';
@@ -44,6 +52,7 @@ import SymmetryPuzzle from './SymmetryPuzzle';
 import ThievesAndCops from './ThievesAndCops';
 import TigerAndGoat from './TigerAndGoat';
 import TimeAuction from './TimeAuction';
+import TowerOfEquations from './TowerOfEquations';
 import TreasureIsland from './TreasureIsland';
 import UnknownLanguage from './UnknownLanguage';
 import VirusGame from './VirusGame';
@@ -103,4 +112,13 @@ export const SCREENS: Record<string, ComponentType<ScreenProps>> = {
   'nine-mens-morris': NineMensMorris,
   'tiger-and-goat': TigerAndGoat,
   'question-and-truth': QuestionAndTruth,
+  'card-janggi': CardJanggi,
+  'color-link': ColorLink,
+  'equation-traffic-light': EquationTrafficLight,
+  'flags-around-the-world': FlagsAroundTheWorld,
+  gradation: Gradation,
+  'hit-stay': HitStay,
+  'hidden-word': HiddenWord,
+  'point-gomoku': PointGomoku,
+  'tower-of-equations': TowerOfEquations,
 };

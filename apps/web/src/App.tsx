@@ -48,7 +48,7 @@ function playersText(g: GameInfo): string {
 }
 
 const STEPS: [string, string][] = [
-  ['Pick a game', 'Fifty-one puzzles, bluffs and duels, from a two-minute count to a long game of alliances.'],
+  ['Pick a game', 'Sixty puzzles, bluffs and duels, from a two-minute count to a long game of alliances.'],
   ['Read the brief', 'Every game opens with a one-minute How to play. The clock waits while you read.'],
   ['Outsmart the table', 'Solo puzzles test your head, a few against the clock. Everything else is you against bots that bluff back.'],
 ];

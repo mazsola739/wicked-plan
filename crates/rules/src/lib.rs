@@ -62,6 +62,8 @@ registry!(
     colour_mancala,
     jewel_black_market,
     auction_bingo,
+    hit_stay,
+    hidden_word,
     // Mini games.
     lay_the_grass,
     memory_poker,
@@ -81,6 +83,8 @@ registry!(
     russian_roulette,
     wall_territory,
     piggy_bank,
+    gradation,
+    tower_of_equations,
     // Hidden and exile games.
     blind_gomoku,
     rising_water_well,
@@ -90,11 +94,16 @@ registry!(
     secret_code,
     fence_building,
     symmetry_puzzle,
+    flags_around_the_world,
+    point_gomoku,
     // Final duels.
     big_or_small,
     nine_mens_morris,
     tiger_and_goat,
     question_and_truth,
+    card_janggi,
+    color_link,
+    equation_traffic_light,
 );
 
 /// The id of the human seat in a game played on the page.

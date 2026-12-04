@@ -1,0 +1,146 @@
+.equation-traffic-light-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.equation-traffic-light-board {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  background: var(--board);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 10px;
+}
+
+.equation-traffic-light-guesses {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.equation-traffic-light-guesses li {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.equation-traffic-light-n {
+  width: 16px;
+  flex: none;
+  color: var(--muted);
+  font-size: 0.8rem;
+  text-align: right;
+}
+
+.equation-traffic-light-row {
+  display: grid;
+  grid-template-columns: repeat(9, 1fr);
+  gap: 4px;
+  flex: 1;
+  max-width: 420px;
+}
+
+.equation-traffic-light-cell {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 1;
+  min-width: 0;
+  padding: 0;
+  border-radius: 6px;
+  background: var(--glass);
+  border: 1px solid var(--glass-edge);
+  color: var(--text);
+  font-size: 1.15rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+}
+
+button.equation-traffic-light-cell {
+  min-height: var(--touch);
+  aspect-ratio: auto;
+  cursor: pointer;
+}
+
+.equation-traffic-light-cell.empty {
+  border-style: dashed;
+  background: transparent;
+}
+
+.equation-traffic-light-cell.cursor {
+  outline: 2px solid var(--cyan);
+  outline-offset: 1px;
+}
+
+.equation-traffic-light-cell.green {
+  background: color-mix(in srgb, var(--g-green) 70%, #06180e);
+  border-color: var(--g-green);
+  color: #04140a;
+}
+
+.equation-traffic-light-cell.yellow {
+  background: color-mix(in srgb, var(--g-yellow) 75%, #1a1404);
+  border-color: var(--g-yellow);
+  color: #1a1404;
+}
+
+.equation-traffic-light-cell.red {
+  background: color-mix(in srgb, var(--g-red) 35%, var(--panel-2));
+  border-color: color-mix(in srgb, var(--g-red) 70%, transparent);
+  color: var(--text);
+}
+
+/* The mark repeats the colour as a shape: ✓ green, ↔ yellow, ✕ red. */
+.equation-traffic-light-mark {
+  position: absolute;
+  right: 2px;
+  bottom: 0;
+  font-size: 0.55rem;
+  font-weight: 700;
+  line-height: 1.2;
+  opacity: 0.85;
+}
+
+.equation-traffic-light-cell.small {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  font-size: 0.7rem;
+  vertical-align: middle;
+}
+
+.equation-traffic-light-legend {
+  margin: 0;
+}
+
+.equation-traffic-light-check {
+  margin: 0;
+  text-align: center;
+  font-weight: 600;
+  min-height: 1.4em;
+}
+
+.equation-traffic-light-check.ok {
+  color: var(--ok);
+}
+
+.equation-traffic-light-check.bad {
+  color: var(--bad);
+}
+
+.equation-traffic-light-pad {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 6px;
+}
+
+.equation-traffic-light-pad .key {
+  min-height: var(--touch);
+  padding: 0;
+}

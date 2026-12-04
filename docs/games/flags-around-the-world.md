@@ -1,6 +1,7 @@
 # Flags Around the World
 
-Memory game for several players, 2 to 4 seats (you and bots). Not built yet: no code (the icons exist).
+Memory game for several players, 2 to 4 seats (you and bots). Code: `crates/rules/src/games/flags_around_the_world.rs`,
+screen: `apps/web/src/games/FlagsAroundTheWorld.tsx`.
 Show page: [Flags Around the World on the show](../show/flags-around-the-world.md). Parts marked **(ours)**
 are our own proposals where the show source leaves a gap.
 

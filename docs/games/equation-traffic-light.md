@@ -1,6 +1,7 @@
 # Equation Traffic Light
 
-Final duel for 2 players (you and one bot). Not built yet: no code (the icons exist).
+Final duel for 2 players (you and one bot). Code: `crates/rules/src/games/equation_traffic_light.rs`,
+screen: `apps/web/src/games/EquationTrafficLight.tsx`.
 
 ## How to play
 

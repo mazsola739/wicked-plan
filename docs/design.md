@@ -25,9 +25,9 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   English name, as Netflix uses it (source: the English Wikipedia article on the show); the digital
   rules, texts, art and look are our own. The How to play of the complex games for several players
   ends with one round from the show, the contestants called Player A, B … (no real names).
-- **All 51 catalogue games have a digital version** (done 2026-11-23). The show had at least 60
-  games: 9 more (Hidden Word, Tower of Equations, Gradation, Hit, Stay, Card Janggi, Color Link,
-  Equation Traffic Light, Flags Around the World, Point Gomoku) have no version here yet; all 60 are
+- **All 60 games of the show have a digital version**: the first 51 done 2026-11-23, the last nine
+  (Hidden Word, Tower of Equations, Gradation, Hit, Stay, Card Janggi, Color Link, Equation Traffic
+  Light, Flags Around the World, Point Gomoku) on 2026-12-04 from their rules pages; all 60 are
   recorded in `docs/show/`.
 - **Rules view** (decided 2026-12-03): the top bar has a **Rules** link (also on a phone) to
   `#/rules`: how each game went on the show, one page per game and per season, read from
@@ -61,7 +61,7 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   the pressed chip again turns it off ("Clear all" by the count resets everything). Players and
   Difficulty sit over the cards instead, as two rows of hexagon chips like the filters: All games ·
   Solo · Multiplayer (not solo: a game for several players), and under them smaller ones, Any level · Easy … Expert, each in its colour. The count of games shown sits
-  under the "Games" title, with a quiet "× Clear all" beside it while anything (search, a filter,
+  under the "Games" title, with a quiet "× Clear all" beside it (a small hexagon in the neutral soft white) while anything (search, a filter,
   a tab) narrows the list, the one way back to all the games, and under it the types are jump buttons, each in its colour, that scroll
   to their group of cards; a type with no game left after the filters is grey and disabled. The
   sidebar's game list is A to Z.
@@ -79,7 +79,9 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   neutral "all"/"any" ones), so the filters are the key to the cards' badges; a chip's icon is at 80% at rest and full,
   a touch brighter (110%), when the chip lights up or is chosen. Every such icon is drawn in its
   button's (or badge's) one colour: the art's shape is a CSS mask and the accent paints it; a
-  disabled chip's icon is grey (#66677D).
+  disabled chip's icon is grey (#66677D). The Season and Day dropdowns show the owner's neon season and
+  day icons (`assets/ui-icons/season-n.webp`, `day-n.webp`, in their own colours) in place of the dot,
+  on the trigger and on each row; "Any" keeps its empty ring.
 - **Game icons** (the owner's art, 2026-11-23; two sets since 2026-11-26): two icons per game,
   256 px, transparent, shown by `GameIcon.tsx`, loaded only when in view. The metal set
   (`assets/icons/<game-id>.webp`) is small in the sidebar's game list, beside the title in the game
@@ -91,15 +93,17 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   near-black background (#08090F), graphite surfaces (#141520, raised #0E0F18), neutral edges
   (#343447); the mascot's **cyan** (#20E9FF) for focus and the main action and **violet** (#A855F7)
   for emphasis; **silver** for the title. Each kind of filter has its own colours, never one shared
-  set, each one hue growing stronger: difficulty (clear and strong: easy green #00E05A, normal blue
-  #0A6CFF, medium yellow #FFD000, hard red #FF1430, expert purple #9D1CFF), season (light blue growing
-  stronger as the show got harsher: 1 #A8DCFF, 2 #4DBBFF, 3 #0A8CFF), day (pink from light to dark,
-  #FFC2DF … #8E0B52), category (violet growing stronger: logic #E8D4FF, strategy #D4B0FF, bluff
-  #C08CFF, social #A855F7, auction #9333EA, memory #7E22CE, speed #6B12B8), players (solo silver
-  #C9CED8, multiplayer gold #E8B84A) and the game types (cyan growing stronger: main #C2F8FF, mini
-  #92F2FF, team #5CEDFF, prison #20E9FF, hidden #00D0F2, exile #00B2DE, final duels #0092C8). The
+  set, each one hue growing stronger or darker: difficulty (clear and strong: easy green #00E05A,
+  normal blue #0A6CFF, medium orange #FF8A00, hard red #FF1430, expert magenta #D21CFF), season (a
+  strong blue darkening as the show got harsher: 1 #2E9BFF, 2 #1A5FE0, 3 #13309E), day (pink from
+  light to dark, #FF9ECD … #9A0C59), category (violet growing stronger: logic #CBA6FF, strategy
+  #B98AFF, bluff #A66CFC, social #9450F2, auction #8038E2, memory #6D25CC, speed #5C16B4), players
+  (solo silver #C9CED8, multiplayer gold #E8B84A) and the game types (cyan to dark cyan: main
+  #14E6FF, mini #00C8E4, team #00AAC8, prison #008DAC, hidden #007E9C, exile #006B88, final duels
+  #005874). The
   neutral resets (All games, Any level, Any season, Any day) are quiet and share one soft white with the search field and the dropdowns (`--soft`, the text colour 62% over the edge grey): their edge, chosen row, tick and lamp. Small text keeps
-  4.5:1 contrast: a too-dark accent is brightened for text (the darkest days on the card).
+  4.5:1 contrast: a too-dark accent is brightened for text (a chip label is its colour 60% over the
+  text colour; the season and the day on the card are brightened too).
 - **Filter buttons:** one size for every hexagon control (38 px high, one label size: `--hex-h`,
   `--hex-font`; the type jumps and the player and level rows also one width, `--hex-w`, three a
   row on a desktop; on a phone the chips with an icon show the icon alone, 48 px tall, each row
@@ -107,7 +111,7 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   to it and the label in it; hover lights every hexagon button up like a lamp from its bottom edge (a bright
   line in its accent and a glow rising from it), with the full accent edge and a lighter label; chosen a stronger tint,
   a 2px edge and a bright label; pressed a moment darker; disabled grey (#11121A, #292A39, #66677D),
-  not just faded; keyboard focus a bright #8DEEFF edge. No permanent glow. Hover, keyboard focus and an open dropdown
+  not just faded; keyboard focus a white edge (#FFFFFF; a cyan one vanished on the Main chip). No permanent glow. Hover, keyboard focus and an open dropdown
   share one glass look on every control (chips, type jumps, the player and level rows, dropdown
   triggers and rows). The
   dropdown list is an angular panel with hexagon rows. A game card on hover lifts a little with a

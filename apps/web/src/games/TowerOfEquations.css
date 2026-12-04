@@ -1,0 +1,177 @@
+.toe-stage {
+  gap: 12px;
+}
+
+.toe-problem {
+  display: flex;
+  justify-content: space-around;
+  text-align: center;
+}
+
+.toe-problem > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.toe-target {
+  font-size: 2rem;
+  color: var(--accent-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.toe-stacks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 8px;
+  align-items: end;
+}
+
+.toe-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 6px;
+  border-radius: 10px;
+  border: 1px solid var(--line-soft);
+  min-width: 0;
+}
+
+.toe-stack.done {
+  border-color: var(--ok);
+  box-shadow: 0 0 12px color-mix(in srgb, var(--ok) 35%, transparent);
+}
+
+.toe-blocks {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 3px;
+  min-height: 160px;
+}
+
+/* Blocks are dark glass: plain numbers lit in cyan, operator blocks in violet. */
+.toe-block {
+  height: var(--touch);
+  border-radius: 8px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--accent-2);
+  font-size: 1.25rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--violet) 30%, var(--bg));
+  cursor: pointer;
+}
+
+.toe-block.op {
+  color: var(--violet);
+}
+
+.toe-stack.tall .toe-block {
+  height: 34px;
+  font-size: 1rem;
+}
+
+.toe-block:disabled {
+  cursor: default;
+}
+
+.toe-block.lifted {
+  transform: translateY(-3px);
+  border-color: var(--accent-2);
+  background: color-mix(in srgb, var(--cyan) 18%, var(--glass));
+}
+
+.toe-empty {
+  text-align: center;
+  padding: 12px 0;
+}
+
+.toe-foot {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  line-height: 1.2;
+}
+
+.toe-name {
+  font-size: 0.75rem;
+  color: var(--muted);
+}
+
+.toe-value {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.toe-value.bad {
+  color: var(--muted);
+}
+
+.toe-drop {
+  min-height: var(--touch);
+  padding: 0 12px;
+  font-size: 0.85rem;
+  line-height: 1.1;
+  white-space: normal;
+}
+
+.toe-seats li.toe-now {
+  outline: 1px dashed var(--accent-2);
+}
+
+.toe-safe {
+  color: var(--ok);
+}
+
+.toe-out {
+  color: var(--bad);
+}
+
+.toe-bids {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+}
+
+.toe-count {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.toe-count strong {
+  font-size: 1.5rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.toe-group {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.toe-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  justify-content: center;
+}
+
+.toe-chip {
+  min-width: 40px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--glass-edge);
+  background: var(--glass);
+  color: var(--accent-2);
+  font-weight: 800;
+  text-align: center;
+}
+
+.toe-chip.op {
+  color: var(--violet);
+}

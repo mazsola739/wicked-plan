@@ -1,6 +1,7 @@
 # Hidden Word
 
-Word-guessing game for several players, 4 to 6 seats (you and bots). Not built yet: no code (the icons exist).
+Word-guessing game for several players, 4 to 6 seats (you and bots). Code: `crates/rules/src/games/hidden_word.rs`,
+screen: `apps/web/src/games/HiddenWord.tsx`.
 Show page: [Hidden Word on the show](../show/hidden-word.md). Parts marked **(ours)** are our own
 proposals where the show source leaves a gap.
 

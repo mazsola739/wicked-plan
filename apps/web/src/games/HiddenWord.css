@@ -1,0 +1,129 @@
+.hidden-word-stage {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hidden-word-hints li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(60px, 34%) 4.2em;
+  gap: 10px;
+  padding: 6px 10px;
+  font-size: 0.9rem;
+}
+
+.hidden-word-hint-word {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.hidden-word-meter {
+  height: 8px;
+  border-radius: 4px;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+.hidden-word-meter span {
+  display: block;
+  height: 100%;
+  background: var(--violet);
+}
+
+.hidden-word-hints strong {
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.hidden-word-hints li.best {
+  outline: 1px solid var(--warn);
+}
+
+.hidden-word-hints li.best small {
+  color: var(--warn);
+}
+
+.hidden-word-hints li.close .hidden-word-meter span {
+  background: var(--cyan);
+}
+
+.hidden-word-hints li.close strong {
+  color: var(--cyan);
+}
+
+.hidden-word-wrong {
+  margin: 0;
+  font-size: 0.9rem;
+}
+
+.hidden-word-wrong .used {
+  color: var(--muted);
+  text-decoration: line-through;
+}
+
+.hidden-word-seats li {
+  flex-wrap: wrap;
+  gap: 4px 10px;
+}
+
+.hidden-word-tag {
+  margin-left: 8px;
+  color: var(--accent-2);
+}
+
+.hidden-word-right {
+  color: var(--ok);
+}
+
+.hidden-word-miss {
+  color: var(--danger);
+}
+
+.hidden-word-hand {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 6px;
+}
+
+.hidden-word-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.hidden-word-words {
+  list-style: none;
+  margin: 0;
+  padding: 4px;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(120px, 1fr));
+  gap: 4px;
+  max-height: 232px;
+  overflow-y: auto;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--panel);
+}
+
+.hidden-word-word {
+  width: 100%;
+  min-height: var(--touch);
+  padding: 4px 8px;
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  background: var(--panel-2);
+  font-size: 0.9rem;
+  cursor: pointer;
+}
+
+.hidden-word-word.on {
+  border: 2px solid var(--accent-2);
+  box-shadow: 0 0 10px color-mix(in srgb, var(--accent-2) 40%, transparent);
+}
+
+.hidden-word-word:disabled {
+  color: var(--text-disabled);
+  text-decoration: line-through;
+  cursor: default;
+}
