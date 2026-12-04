@@ -55,6 +55,16 @@ const AIRED: Record<string, string> = {
   'auction-bingo': 'S03 · D04',
   'symmetry-puzzle': 'S03 · EXILE 5',
   'magic-square': 'S03 · HIDDEN',
+  // The nine games with no version here yet (they show only in the Rules list).
+  gradation: 'S03 · D06',
+  'hit-stay': 'S03 · D06',
+  'hidden-word': 'S03 · D05',
+  'tower-of-equations': 'S03 · D05',
+  'card-janggi': 'S03 · FINAL',
+  'color-link': 'S03 · FINAL',
+  'equation-traffic-light': 'S03 · FINAL',
+  'flags-around-the-world': 'S03 · EXILE',
+  'point-gomoku': 'S03 · EXILE',
 };
 
 export const airedOf = (id: string): string | undefined => AIRED[id];

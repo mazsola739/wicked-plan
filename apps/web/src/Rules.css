@@ -253,3 +253,19 @@
     max-width: 820px;
   }
 }
+
+/* The filters over the list: the shared ones (Filters.tsx) and the type, difficulty and players. */
+.rules-picks {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.rules-picks > * {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.rules-picks .clear-all {
+  flex: none;
+}

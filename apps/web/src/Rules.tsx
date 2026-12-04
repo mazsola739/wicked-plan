@@ -3,6 +3,8 @@
 // list on the left is the picker's sidebar list; a phone shows the list first, then the page.
 
 import { useEffect, useMemo, useState } from 'react';
+import { Dropdown } from './Dropdown';
+import { ANY, activeCount, type Filter, Filters, KINDS, LEVELS, matches } from './Filters';
 import { GameIcon } from './GameIcon';
 import { huName, t, useLang } from './i18n';
 import { type Links, Markdown, splitTitle } from './Markdown';
@@ -30,18 +32,31 @@ const SEASONS: Entry[] = [
   { id: 'season-3', name: 'Season 3: Dead Again', art: false },
 ];
 
-/** Games of the show that have no version here yet; they have a record page and an icon but no screen. */
-const NOT_YET: Entry[] = [
-  { id: 'card-janggi', name: 'Card Janggi', kind: 'final-duel', art: true },
-  { id: 'color-link', name: 'Color Link', kind: 'final-duel', art: true },
-  { id: 'equation-traffic-light', name: 'Equation Traffic Light', kind: 'final-duel', art: true },
-  { id: 'flags-around-the-world', name: 'Flags Around the World', kind: 'exile', art: true },
-  { id: 'gradation', name: 'Gradation', kind: 'prison', art: true },
-  { id: 'hidden-word', name: 'Hidden Word', kind: 'main', art: true },
-  { id: 'hit-stay', name: 'Hit, Stay', kind: 'main', art: true },
-  { id: 'point-gomoku', name: 'Point Gomoku', kind: 'exile', art: true },
-  { id: 'tower-of-equations', name: 'Tower of Equations', kind: 'prison', art: true },
+/** Games of the show that have no version here yet: a record page, a rules page of ours and an icon,
+    but no screen. Their numbers are those of their rules pages (docs/games/<id>.md). */
+const NOT_YET: GameInfo[] = [
+  game('card-janggi', 'Card Janggi', 'final-duel', 'medium', 2, 2, ['strategy-territory', 'bluff-deduction']),
+  game('color-link', 'Color Link', 'final-duel', 'hard', 2, 2, ['logic-puzzles', 'strategy-territory']),
+  game('equation-traffic-light', 'Equation Traffic Light', 'final-duel', 'hard', 2, 2, ['logic-puzzles', 'bluff-deduction']),
+  game('flags-around-the-world', 'Flags Around the World', 'exile', 'normal', 2, 4, ['memory-observation', 'speed-risk']),
+  game('gradation', 'Gradation', 'prison', 'medium', 3, 3, ['bluff-deduction', 'strategy-territory']),
+  game('hidden-word', 'Hidden Word', 'main', 'medium', 4, 6, ['bluff-deduction', 'speed-risk']),
+  game('hit-stay', 'Hit, Stay', 'main', 'hard', 3, 5, ['bluff-deduction', 'speed-risk']),
+  game('point-gomoku', 'Point Gomoku', 'exile', 'normal', 2, 2, ['strategy-territory']),
+  game('tower-of-equations', 'Tower of Equations', 'prison', 'hard', 3, 3, ['logic-puzzles', 'speed-risk']),
 ];
+
+function game(
+  id: string,
+  name: string,
+  kind: string,
+  difficulty: GameInfo['difficulty'],
+  minPlayers: number,
+  maxPlayers: number,
+  tags: string[],
+): GameInfo {
+  return { id, name, kind, difficulty, tags, minPlayers, maxPlayers, short: '' };
+}
 
 /** A game keeps its English name; the overview and the seasons are named by the page. */
 const label = (e: Entry) => (e.id === '' || e.id.startsWith('season-') ? t(e.name) : e.name);
@@ -49,14 +64,10 @@ const label = (e: Entry) => (e.id === '' || e.id.startsWith('season-') ? t(e.nam
 export function RulesView({ page, games }: { page: string; games: GameInfo[] }) {
   useLang();
   const [query, setQuery] = useState('');
-  const entries = useMemo(
-    () =>
-      [...games.map((g): Entry => ({ id: g.id, name: g.name, kind: g.kind, art: true })), ...NOT_YET].sort((a, b) =>
-        a.name.localeCompare(b.name, 'en'),
-      ),
-    [games],
-  );
-  const entry = [...SEASONS, ...entries].find((e) => e.id === page);
+  const [filter, setFilter] = useState<Filter>(ANY);
+  const [kind, setKind] = useState('all');
+  const entries = useMemo(() => [...games, ...NOT_YET].sort((a, b) => a.name.localeCompare(b.name, 'en')), [games]);
+  const entry = [...SEASONS, ...entries.map(toEntry)].find((e) => e.id === page);
   // Each page opens at the top, and the list shows where you are.
   // biome-ignore lint/correctness/useExhaustiveDependencies: runs on purpose whenever the page changes
   useEffect(() => {
@@ -64,8 +75,8 @@ export function RulesView({ page, games }: { page: string; games: GameInfo[] }) 
     document.querySelector('.rules-nav [aria-current="page"]')?.scrollIntoView({ block: 'nearest' });
   }, [page]);
   useEffect(() => markLeftRules, []);
-  const q = query.trim().toLowerCase();
-  const shown = q ? entries.filter((e) => `${e.name} ${huName(e.id) ?? ''}`.toLowerCase().includes(q)) : entries;
+  const narrowed = query.trim() !== '' || kind !== 'all' || activeCount(filter) > 0 || filter.level !== 'all' || filter.seats !== 'all';
+  const shown = entries.filter((g) => matches(g, { ...filter, query }) && (kind === 'all' || g.kind === kind)).map(toEntry);
   const links: Links = {
     page: rulesHref,
     play: start,
@@ -77,7 +88,39 @@ export function RulesView({ page, games }: { page: string; games: GameInfo[] }) 
       <div className="rules-body">
         <aside className="rules-nav" aria-label={t('Rules pages')}>
           <Search value={query} onChange={setQuery} label="Search rules" />
-          {!q && (
+          <Filters open filter={filter} onChange={setFilter} />
+          <div className="rules-picks">
+            <Dropdown label={t('Type')} value={kind} options={KIND_OPTIONS()} onChange={setKind} />
+            <Dropdown
+              label={t('Difficulty')}
+              value={filter.level}
+              align="right"
+              options={LEVEL_OPTIONS()}
+              onChange={(level) => setFilter({ ...filter, level })}
+            />
+          </div>
+          <div className="rules-picks">
+            <Dropdown
+              label={t('Players')}
+              value={filter.seats}
+              options={SEAT_OPTIONS()}
+              onChange={(seats) => setFilter({ ...filter, seats })}
+            />
+            {narrowed && (
+              <button
+                type="button"
+                className="clear-all"
+                onClick={() => {
+                  setFilter(ANY);
+                  setKind('all');
+                  setQuery('');
+                }}
+              >
+                {t('Clear all')}
+              </button>
+            )}
+          </div>
+          {!narrowed && (
             <>
               <List page={page} entries={[{ id: '', name: 'Overview', art: false }]} />
               <p className="label rules-group">{t('Seasons')}</p>
@@ -92,6 +135,22 @@ export function RulesView({ page, games }: { page: string; games: GameInfo[] }) 
     </div>
   );
 }
+
+const toEntry = (g: GameInfo): Entry => ({ id: g.id, name: g.name, kind: g.kind, art: true });
+
+const KIND_OPTIONS = () => [
+  { value: 'all', label: t('Any'), tint: '' },
+  ...KINDS.map(([value, label]) => ({ value, label: t(value === 'final-duel' ? 'Finals' : label.replace(/ games$/, '')), tint: '' })),
+];
+const LEVEL_OPTIONS = () => [
+  { value: 'all', label: t('Any level'), tint: '' },
+  ...Object.entries(LEVELS).map(([value, label]) => ({ value, label: t(label), tint: '' })),
+];
+const SEAT_OPTIONS = () => [
+  { value: 'all', label: t('All games'), tint: '' },
+  { value: 'solo', label: t('Solo'), tint: '' },
+  { value: 'multi', label: t('Multiplayer'), tint: '' },
+];
 
 function List({ page, entries }: { page: string; entries: Entry[] }) {
   return (

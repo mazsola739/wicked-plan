@@ -29,6 +29,8 @@ The exact rules of each digital version are on its page in `docs/games/<id>.md`;
 | Balance Mancala | hard | 2 | Round mancala; your score is the lowest of your three colour totals. |
 | Gem Black Market | hard | 4 | Everyone holds one hidden card (jewel or bomb); in two swap rounds trade with others, the buyer's 3 cards or the discard. Score when the buyer has your jewel; a bomb costs points. 3 rounds. |
 | Auction Bingo | medium | 3 | A 3×3 bingo board of circles, triangles and stars. Over 7 rounds pick a shape in secret, then bid coins for it; who won stays secret. |
+| Hidden Word | medium | 4 | Give hint words that score their similarity to your secret noun, while everyone else tries to guess it. |
+| Hit, Stay | hard | 3 | Bet, hit or stay, and get closest to a dice-set limit without going over; be the last with chips. |
 
 ## Mini games, solo
 
@@ -64,6 +66,8 @@ The exact rules of each digital version are on its page in `docs/games/<id>.md`;
 | Russian Roulette | expert | 3 | Spend 16 credits on clues, barrel spins and secret tampering to dodge the bullet. |
 | Wall Go | hard | 2 | Move pieces and build walls on a go board to enclose the largest area. (Ours: a 7×7 board, two pieces each.) |
 | Piggy Bank | hard | 3 | Drop coins into a piggy bank and pass it on; whoever gets it says how many coins of a colour are inside. Others may call doubt: it is opened, the wrong side loses a point. |
+| Gradation | medium | 3 | Fill 7 shaded containers with secret ascending number cubes, then duel round by round; first to win two duels in a row wins. |
+| Tower of Equations | hard | 3 | Bid how few moves you need to stack number and operator blocks into a tower that equals the target; first to 7. |
 
 ## Hidden games
 
@@ -87,6 +91,8 @@ the trial, or win the exile matches.
 | Secret Code | hard | 1 | Code breaking, as a race. |
 | Loop Fence Puzzle | medium | 1 | A fence-building logic puzzle, as a race. |
 | Symmetrical Puzzle | normal | 1 | A symmetry puzzle, as a race. |
+| Flags Around the World | normal | 2 | Watch 10 flags flash by at one per second, then pick them out of a grid of 25 that includes look-alike decoys. |
+| Point Gomoku | normal | 2 | Place stones on a board and score points for every line you build; first to 15 wins. |
 
 ## Final duels
 
@@ -97,22 +103,9 @@ the trial, or win the exile matches.
 | Hexagon | medium | 1 | 19 numbers on a hexagon are shown for 30 seconds, then turned over; each round name three neighbouring cells in a line that make the target. Memory and mental arithmetic. |
 | Bagh Chal | hard | 2 | Play two boards at once: tigers on one, goats on the other. |
 | Question and Truth | medium | 2 | Spend tokens on questions to work out the opponent's secret order of 8 cards. |
-
-## Not built yet
-
-The show had games we have no digital version of. Each has a rules page of ours (parts we had to invent are marked **(ours)**), but no code and no icon yet, so they are not in the picker. How they went on the show is under Rules on the page.
-
-| Game | Type | Difficulty | Min. | In short |
-|---|---|---|---|---|
-| [Card Janggi](games/card-janggi.md) | Final duel | normal | 2 | Lay your five move cards face down, then race to capture the large piece or reach its start square. First to win 2 of 3 rounds. |
-| [Color Link](games/color-link.md) | Final duel | hard | 2 | Place coloured pieces two at a time so every colour stays joinable by a path of 6 or more squares, and call "impossible" when it no longer is. First to 3 points. |
-| [Equation Traffic Light](games/equation-traffic-light.md) | Final duel | hard | 2 | Guess the other player's secret 9-cell equation from green, yellow and red cell colours. First to solve it wins. |
-| [Flags Around the World](games/flags-around-the-world.md) | Exile | normal | 2 | Watch 10 flags flash by at one per second, then pick them out of a grid of 25 that includes look-alike decoys. |
-| [Gradation](games/gradation.md) | Prison | medium | 3 | Fill 7 shaded containers with secret ascending number cubes, then duel round by round; first to win two duels in a row wins. |
-| [Hidden Word](games/hidden-word.md) | Main | medium | 4 | Give hint words that score their similarity to your secret noun, while everyone else tries to guess it. |
-| [Hit, Stay](games/hit-stay.md) | Main | hard | 3 | Bet, hit or stay, and get closest to a dice-set limit without going over; be the last with chips. |
-| [Point Gomoku](games/point-gomoku.md) | Exile | normal | 2 | Place stones on a board and score points for every line you build; first to 15 wins. |
-| [Tower of Equations](games/tower-of-equations.md) | Prison | hard | 3 | Bid how few moves you need to stack number and operator blocks into a tower that equals the target; first to 7. |
+| Card Janggi | medium | 2 | Lay your five move cards face down, then race to capture the large piece or reach its start square. First to win 2 of 3 rounds. |
+| Color Link | hard | 2 | Place coloured pieces two at a time so every colour stays joinable by a path of 6 or more squares, and call "impossible" when it no longer is. First to 3 points. |
+| Equation Traffic Light | hard | 2 | Guess the other player's secret 9-cell equation from green, yellow and red cell colours. First to solve it wins. |
 
 ## Categories
 
@@ -121,10 +114,10 @@ Every game has 1 to 3 of seven categories (in its `GameInfo` as `tags`), taken f
 
 | Category | Means | Games |
 |---|---|---|
-| **Logic & Puzzles** (`logic-puzzles`) | counting, code breaking, geometry, maths puzzles | Cooperative Puzzle, Count the Cubes, Count the Rectangles, Divine Test, Equation High-Low, Equation Pyramid, Lay the Grass, Loop Fence Puzzle, Metal Cast Puzzle, Piece Puzzle, Rising Water Well, Scale Game, Secret Code, Secret Number, Symmetrical Puzzle, The Knight's Tour, Unknown Language, Word Tower |
-| **Strategy & Territory** (`strategy-territory`) | board games, claiming territory, tactics | Bagh Chal, Balance Mancala, Blind Gomoku, Crooked Cops, Heavy 13, Hexagon, Lay the Grass, Laying Grass, Mystery Stock Market, Nine Men's Morris, Remove One, Rules Race, Wall Go, Zoo |
-| **Bluff & Deduction** (`bluff-deduction`) | bluffing, reasoning, hidden information | Crooked Cops, Doubt and Bet, Either Or, Four Player Three in a Row, Gem Black Market, Piggy Bank, Question and Truth, Remove One, Russian Roulette, Secret Code, Secret Number, Treasure Island, Triple Dice, Unknown, Unknown Language |
+| **Logic & Puzzles** (`logic-puzzles`) | counting, code breaking, geometry, maths puzzles | Color Link, Cooperative Puzzle, Count the Cubes, Count the Rectangles, Divine Test, Equation High-Low, Equation Pyramid, Equation Traffic Light, The Knight's Tour, Lay the Grass, Loop Fence Puzzle, Metal Cast Puzzle, Piece Puzzle, Rising Water Well, Scale Game, Secret Code, Secret Number, Symmetrical Puzzle, Tower of Equations, Unknown Language, Word Tower |
+| **Strategy & Territory** (`strategy-territory`) | board games, claiming territory, tactics | Bagh Chal, Balance Mancala, Blind Gomoku, Card Janggi, Color Link, Crooked Cops, Gradation, Heavy 13, Hexagon, Lay the Grass, Laying Grass, Mystery Stock Market, Nine Men's Morris, Point Gomoku, Remove One, Rules Race, Wall Go, Zoo |
+| **Bluff & Deduction** (`bluff-deduction`) | bluffing, reasoning, hidden information | Card Janggi, Crooked Cops, Doubt and Bet, Either Or, Equation Traffic Light, Four Player Three in a Row, Gem Black Market, Gradation, Hidden Word, Hit, Stay, Piggy Bank, Question and Truth, Remove One, Russian Roulette, Secret Code, Secret Number, Treasure Island, Triple Dice, Unknown, Unknown Language |
 | **Social & Alliances** (`social-alliances`) | alliances, betrayal, secret roles, team play | Crooked Cops, Halloween Monster, The Virus Game |
 | **Auction & Economy** (`auction-economy`) | bids, trade, resources | Auction Bingo, Gem Black Market, Mystery Stock Market, Time Auction, Zoo |
-| **Memory & Observation** (`memory-observation`) | memory, visual detail, recognition | Blind Gomoku, Doubt and Bet, Fragments of Memory, Memory Poker, Montage, Piggy Bank, Spot the Difference |
-| **Speed & Risk** (`speed-risk`) | time pressure, quick decisions, risk | Auction Bingo, Big Small, Cooperative Puzzle, Either Or, Equation High-Low, Heavy 13, Montage, Rising Water Well, Russian Roulette, Sniper Hold'em, Time Auction, Triple Dice |
+| **Memory & Observation** (`memory-observation`) | memory, visual detail, recognition | Blind Gomoku, Doubt and Bet, Flags Around the World, Fragments of Memory, Memory Poker, Montage, Piggy Bank, Spot the Difference |
+| **Speed & Risk** (`speed-risk`) | time pressure, quick decisions, risk | Auction Bingo, Big Small, Cooperative Puzzle, Either Or, Equation High-Low, Flags Around the World, Heavy 13, Hidden Word, Hit, Stay, Montage, Rising Water Well, Russian Roulette, Sniper Hold'em, Time Auction, Tower of Equations, Triple Dice |

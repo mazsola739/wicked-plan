@@ -79,6 +79,7 @@ const hu: Locale = {
     'Clear all': 'Összes törlése',
     Players: 'Játékosok',
     Difficulty: 'Nehézség',
+    Type: 'Típus',
     'All games': 'Minden játék',
     Solo: 'Szóló',
     Multiplayer: 'Multi',

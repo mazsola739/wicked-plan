@@ -46,7 +46,7 @@ apps/web/src/
   GameIcon.tsx          each game's neon icon (the user's art, assets/icons/<game-id>.webp)
   TopBar.tsx            the top bar of the picker and the Rules view (brand, links, Rules, EN / HU)
   Rules.tsx, Markdown.tsx, route.ts   the Rules view (#/rules/<id>): docs/show/<id>.md (hu/ in Hungarian) read on the page, with a search; Rules.css
-  Search.tsx            the search field of the picker and of the Rules list
+  Search.tsx, Filters.tsx   the search field and the filters (Filter, matches, dropdowns, category chips), shared by the picker and the Rules list
   styles.css            theme tokens (:root) and shared styles; see "Visual identity" in docs/design.md
   games/registry.tsx    game id → screen component (every game is already listed)
   games/<Name>.tsx      one screen per game (default export, props: ScreenProps)
