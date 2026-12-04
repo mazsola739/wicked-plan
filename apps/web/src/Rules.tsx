@@ -106,7 +106,7 @@ function List({ page, entries }: { page: string; entries: Entry[] }) {
               window.location.hash = rulesHref(e.id);
             }}
           >
-            {e.art ? <GameIcon id={e.id} neon /> : <span className="rules-noicon" aria-hidden="true" />}
+            {e.art ? <GameIcon id={e.id} /> : <span className="rules-noicon" aria-hidden="true" />}
             <span>{label(e)}</span>
           </button>
         </li>
