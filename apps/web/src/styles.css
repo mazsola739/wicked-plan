@@ -376,6 +376,7 @@ h2 {
   width: 11px;
   height: 11px;
   fill: currentColor;
+  transition: filter 0.3s ease-out;
 }
 
 /* Seasons have their colour (1 antique gold, 2 jade, 3 orchid) and days one indigo-to-violet scale
@@ -705,11 +706,15 @@ h2 {
 .aired-season {
   /* Brightened like the days: the darker season blues are too dim for small text on a card. */
   color: color-mix(in srgb, var(--season, var(--muted)) 70%, var(--text));
+  transition: text-shadow 0.3s ease-out;
 }
 
 .aired-stage[class*="day-"] {
   /* Brightened a little: the darkest day colours are too dim for small text on a card. */
   color: color-mix(in srgb, var(--day) 80%, var(--text));
+  transition:
+    color 0.3s ease-out,
+    text-shadow 0.3s ease-out;
 }
 
 .game-card {
@@ -724,9 +729,9 @@ h2 {
   background: var(--panel);
   overflow: hidden;
   transition:
-    transform 0.06s,
-    border-color 0.25s,
-    box-shadow 0.25s;
+    transform 0.3s ease-out,
+    border-color 0.3s ease-out,
+    box-shadow 0.3s ease-out;
 }
 
 .game-card.easy {
@@ -1291,10 +1296,6 @@ h2 {
   /* Hover lifts the card a little, with a quiet cyan-to-violet edge; only its difficulty pill
      lights up in its own colour. No heavy glow, so a row of cards stays calm. */
   .game-card:hover {
-    transition:
-      transform 0.18s ease-out,
-      border-color 0.18s,
-      box-shadow 0.18s;
     transform: translateY(-2px);
     border-color: #5d557d;
     box-shadow:
