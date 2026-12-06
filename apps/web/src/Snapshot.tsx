@@ -1,7 +1,7 @@
 // A still, scaled-down picture of a game's opening screen for its picker card. It is the
 // real screen with the game's opening view, drawn once the card comes near the viewport.
 
-import { useEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useRef, useState } from 'react';
 import { PreviewContext } from './games/common';
 import { SCREENS } from './games/registry';
 import { previewView } from './play';
@@ -45,7 +45,9 @@ export function Snapshot({ id }: { id: string }) {
       {view != null && Screen && size.scale > 0 && (
         <div className="snap-inner" inert style={{ width: size.inner, transform: `scale(${size.scale})` }}>
           <PreviewContext.Provider value={true}>
-            <Screen view={view} />
+            <Suspense fallback={null}>
+              <Screen view={view} />
+            </Suspense>
           </PreviewContext.Provider>
         </div>
       )}

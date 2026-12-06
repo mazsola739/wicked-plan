@@ -6,20 +6,23 @@
 import { type ReactNode, useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { Emblem, reducedMotion } from './Emblem';
 import { GameIcon } from './GameIcon';
-import { howToHu, t, useLang } from './i18n';
+import { t, useLang } from './i18n';
 
-const PAGES = import.meta.glob('../../../docs/games/*.md', {
-  query: '?raw',
-  import: 'default',
-  eager: true,
-}) as Record<string, string>;
+// Loaded when the How to play opens (each page is its own small chunk), not with the page.
+const PAGES = import.meta.glob<string>('../../../docs/games/*.md', { query: '?raw', import: 'default' });
+const PAGES_HU = import.meta.glob<string>('./locales/hu/howto/*.md', { query: '?raw', import: 'default' });
+
+/** The How to play section: in Hungarian the game's own Hungarian page (the whole file), else the English one. */
+async function loadSection(id: string, lang: string): Promise<string> {
+  const hu = lang === 'hu' ? PAGES_HU[`./locales/hu/howto/${id}.md`] : undefined;
+  if (hu) return hu();
+  const md = (await PAGES[`../../../docs/games/${id}.md`]?.()) ?? '';
+  return md.split(/^## How to play\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+}
 
 type Block = { list: boolean; lines: string[] };
 
-function blocks(id: string): Block[] {
-  // In Hungarian the game's own Hungarian page (the whole file is the section), else the English one.
-  const md = PAGES[`../../../docs/games/${id}.md`] ?? '';
-  const section = howToHu(id) ?? md.split(/^## How to play\s*$/m)[1]?.split(/^## /m)[0] ?? '';
+function blocks(section: string): Block[] {
   const out: Block[] = [];
   let cur: Block | null = null;
   for (const raw of section.split(/\r?\n/)) {
@@ -111,10 +114,23 @@ function setRulesHidden(id: string, hide: boolean): void {
   } catch {}
 }
 
-export function HowToPlay({ id, name, onClose }: { id: string; name: string; onClose: () => void }) {
+type HowToProps = { id: string; name: string; onClose: () => void };
+
+export function HowToPlay(props: HowToProps) {
   const lang = useLang();
-  // biome-ignore lint/correctness/useExhaustiveDependencies: the text changes with the language
-  const list = useMemo(() => blocks(id), [id, lang]);
+  const [text, setText] = useState<{ key: string; section: string } | null>(null);
+  useEffect(() => {
+    let live = true;
+    loadSection(props.id, lang).then((section) => live && setText({ key: `${props.id}:${lang}`, section }));
+    return () => {
+      live = false;
+    };
+  }, [props.id, lang]);
+  return text && <HowToPanel key={text.key} {...props} section={text.section} />;
+}
+
+function HowToPanel({ id, name, onClose, section }: HowToProps & { section: string }) {
+  const list = useMemo(() => blocks(section), [section]);
   const [hide, setHide] = useState(() => rulesHidden(id));
   const first = list[0];
   const goal = first && !first.list && GOAL.test(first.lines[0] ?? '') ? (first.lines[0] ?? '').replace(GOAL, '') : '';

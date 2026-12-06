@@ -128,9 +128,21 @@ body {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* The page colour sits on html only, so the body's fixed glow layer (below) shows over it. */
 body {
-  background: radial-gradient(ellipse 70% 45% at 50% -5%, color-mix(in srgb, var(--violet) 14%, transparent), transparent 70%), var(--bg);
-  background-attachment: fixed;
+  background: transparent;
+}
+
+/* The violet glow at the top stays put while the page scrolls: a fixed layer of its own, which the
+   browser moves without painting (background-attachment: fixed repaints the screen on every scroll
+   on a phone). */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse 70% 45% at 50% -5%, color-mix(in srgb, var(--violet) 14%, transparent), transparent 70%);
 }
 
 :focus-visible {
@@ -719,6 +731,10 @@ h2 {
 
 .game-card {
   --level: var(--lv-medium);
+  /* Cards off the screen are not laid out or painted (each holds a live, scaled game screen);
+     the browser keeps a card's last height so the scrollbar does not jump. */
+  content-visibility: auto;
+  contain-intrinsic-size: auto 340px;
   /* The card is a size container: its badges are sized from its width (six fill one row). */
   container-type: inline-size;
   position: relative;

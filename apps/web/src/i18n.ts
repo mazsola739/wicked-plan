@@ -18,7 +18,6 @@ export type Locale = {
 };
 
 const FILES = import.meta.glob<Locale>('./locales/hu/*.ts', { eager: true, import: 'default' });
-const HOWTO = import.meta.glob<string>('./locales/hu/howto/*.md', { query: '?raw', import: 'default', eager: true });
 
 // Each file keeps its own strings and patterns: the game being played is asked first, so the same
 // English word can read differently in two games; then the page's common words. Only on the picker
@@ -107,9 +106,4 @@ export function huName(id: string): string | null {
 /** A game's short text in the page's language. */
 export function gameShort(id: string, en: string): string {
   return (lang === 'hu' && GAMES[id]?.short) || en;
-}
-
-/** A game's How to play page in Hungarian, if it has one and the page is in Hungarian. */
-export function howToHu(id: string): string | null {
-  return lang === 'hu' ? (HOWTO[`./locales/hu/howto/${id}.md`] ?? null) : null;
 }

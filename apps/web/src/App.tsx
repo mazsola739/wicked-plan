@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { airedOf, seasonOf, stageOf } from './aired';
 import { Emblem, Grin, Peeker } from './Emblem';
 import { ANY, activeCount, CATEGORY_NAME, type Filter, Filters, KINDS, LEVELS, matches, UiIcon } from './Filters';
@@ -394,7 +394,9 @@ function Board({
       {view && Screen ? (
         <div className={results ? 'final-view' : undefined}>
           <GameIdContext.Provider value={info.id}>
-            <Screen view={view} />
+            <Suspense fallback={<p className="muted center">{t('Loading…')}</p>}>
+              <Screen view={view} />
+            </Suspense>
           </GameIdContext.Provider>
         </div>
       ) : (
