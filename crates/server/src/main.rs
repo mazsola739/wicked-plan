@@ -40,8 +40,6 @@ use wp_rules::game::Session;
 
 /// How often the clock and the bots move on.
 const TICK: Duration = Duration::from_millis(250);
-/// The picker cards' previews use this seed, so a card always shows the same opening.
-const PREVIEW_SEED: u64 = 7;
 
 #[derive(Deserialize)]
 #[serde(tag = "type", rename_all = "lowercase")]
@@ -183,7 +181,7 @@ async fn catalogue() -> Response {
 }
 
 async fn preview(Path(id): Path<String>) -> Response {
-    match wp_rules::new_table(&id, PREVIEW_SEED) {
+    match wp_rules::new_table(&id, wp_rules::PREVIEW_SEED) {
         Ok(session) => axum::Json(session.view(YOU)).into_response(),
         Err(e) => (StatusCode::NOT_FOUND, e).into_response(),
     }

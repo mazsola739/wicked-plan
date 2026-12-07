@@ -108,6 +108,8 @@ registry!(
 
 /// The id of the human seat in a game played on the page.
 pub const YOU: &str = "you";
+/// The picker cards' previews use this seed, so a card always shows the same opening.
+pub const PREVIEW_SEED: u64 = 7;
 
 /// A game for the page: the human in seat 0, bots ("bot-1", "bot-2", …) in the
 /// other seats the game needs (`GameInfo::seats`), playing by themselves on tick.

@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "bun scripts/dev.mjs",
     "server": "cargo run --release --manifest-path crates/Cargo.toml -p wp-server",
-    "build": "bun run --filter @wicked-plan/web build",
+    "build": "cargo run --release --manifest-path crates/Cargo.toml -p wp-rules --bin offline -- apps/web/public/offline.json && bun run --filter @wicked-plan/web build",
     "test": "cargo test --manifest-path crates/Cargo.toml",
     "typecheck": "bun run --filter '*' typecheck",
     "lint": "biome lint .",

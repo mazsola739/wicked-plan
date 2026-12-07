@@ -13,7 +13,7 @@ After a clone: `bun install`, then `bun run hooks`.
 | `bun run typecheck` | TypeScript check of the page |
 | `bun run lint` | Biome lint |
 | `bun run format` | Biome format and import order of the whole repo (rarely needed; the pre-commit does it for changed files) |
-| `bun run build` | production build of the page |
+| `bun run build` | production build of the page; first writes `apps/web/public/offline.json` (the game list and opening screens, for the page without a server) |
 | `bun run tunnel` | public HTTPS address for the dev server (see below) |
 | `bun run map <folder>` | one line per file with its exports; cheaper than opening the files |
 | `bun run hooks` | turns on the pre-commit check (once per clone) |

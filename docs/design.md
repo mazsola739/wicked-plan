@@ -23,6 +23,10 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   - **Locally first:** the server runs on the owner's machine; `bun run tunnel` gives a public
     address that friends and phones open. Hosting comes later.
   - The protocol is in `crates/server/src/main.rs` (its top comment) and `apps/web/src/play.ts`.
+  - **Without a server** (GitHub Pages; decided 2026-12-07) the page still shows the landing, the picker
+    with its previews, the rules and each game's opening screen, with a note that playing needs the
+    server: `bun run build` writes the game list and the opening views to `offline.json`
+    (`crates/rules/src/bin/offline.rs`).
 - **Rules in Rust:** one `crates/rules` crate, used by the server. (Until 2026-12-07 it ran in the
   browser through WebAssembly.)
 - **Bots:** in games for several players the other seats are bots that move by themselves

@@ -73,7 +73,7 @@ bun run server         # the server alone (it also serves a built page from apps
 bun run test           # cargo test: rules and server (not `bun test`)
 bun run typecheck      # the page
 bun run lint           # Biome lint (format: bun run format; the pre-commit formats staged files)
-bun run build          # production build of the page (static files)
+bun run build          # production build of the page (static files, with offline.json for a page without a server)
 bun run tunnel         # public HTTPS link to the dev server (phone off the Wi-Fi, friends)
 bun go                 # the Summoning Circle (launcher) on 2020: start/stop the servers and the tunnel, checks, tests by game, task board
 bun rikalog --help     # the task board's CLI

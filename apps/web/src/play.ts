@@ -18,13 +18,18 @@ export interface PlayState {
   /** A big moment being replayed: the game is frozen until it ends (docs/design.md, Replays). */
   replay: Moment | null;
   error: string | null;
+  /** No server answers (GitHub Pages): the page shows the picker, the rules and each game's opening screen. */
+  offline: boolean;
 }
 
 type ServerMessage =
   | { type: 'state'; gameId: string; view: unknown; results: PlayerResult[] | null; moments: Moment[] }
   | { type: 'error'; message: string };
 
-let state: PlayState = { ready: false, games: [], current: null, replay: null, error: null };
+let state: PlayState = { ready: false, games: [], current: null, replay: null, error: null, offline: false };
+/** Without a server: every game's opening view, from offline.json (`bun run build` writes it). */
+let offlineViews: Record<string, unknown> = {};
+const OFFLINE = 'Playing needs the game server. This is the opening screen.';
 let socket: WebSocket | null = null;
 let paused = false;
 let lastSeq = 0;
@@ -113,6 +118,10 @@ export function endReplay(): void {
 
 export function start(gameId: string): void {
   stop();
+  if (state.offline) {
+    set({ current: { gameId, view: offlineViews[gameId] ?? null, results: null }, error: OFFLINE });
+    return;
+  }
   set({ current: { gameId, view: null, results: null }, error: null });
   send({ type: 'start', gameId });
 }
@@ -122,13 +131,14 @@ export function stop(): void {
   if (state.current) send({ type: 'stop' });
   lastSeq = 0;
   queue = [];
-  set({ current: null, replay: null });
+  set({ current: null, replay: null, error: state.offline ? null : state.error });
 }
 
 const previews = new Map<string, Promise<unknown>>();
 
 /** The opening view of a game with a fixed seed, for the still preview on its picker card. */
 export function previewView(gameId: string): Promise<unknown> {
+  if (state.offline) return Promise.resolve(offlineViews[gameId] ?? null);
   let p = previews.get(gameId);
   if (!p) {
     p = fetch(address(`api/preview/${encodeURIComponent(gameId)}`)).then((r) => {
@@ -159,6 +169,10 @@ export function move(m: unknown): void {
     moveHandler(m);
     return;
   }
+  if (state.offline) {
+    set({ error: OFFLINE });
+    return;
+  }
   if (!state.current || state.replay) return;
   send({ type: 'move', move: m });
 }
@@ -170,8 +184,17 @@ async function load(): Promise<void> {
     set({ ready: true, games: (await r.json()) as GameInfo[], error: null });
     connect();
   } catch {
-    set({ error: 'The game server is not running.' });
-    setTimeout(load, RETRY_MS * 2);
+    // No server: the built page brings the game list and the opening screens with it.
+    try {
+      const r = await fetch(address('offline.json'));
+      if (!r.ok) throw new Error(r.statusText);
+      const data = (await r.json()) as { catalogue: GameInfo[]; previews: Record<string, unknown> };
+      offlineViews = data.previews;
+      set({ ready: true, offline: true, games: data.catalogue, error: null });
+    } catch {
+      set({ error: 'The game server is not running.' });
+      setTimeout(load, RETRY_MS * 2);
+    }
   }
 }
 load();
