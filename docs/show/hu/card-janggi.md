@@ -1,6 +1,6 @@
 # Card Janggi: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan-ben. A Wicked Plan-nek még nincs ilyen játéka; a mi szabályoldalunk [itt van](../games/card-janggi.md).
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/card-janggi.md).
 A NamuWiki epizódismertetői alapján (gépi fordításból) rögzítve, a saját szavainkkal. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, mit hagy
 nyitva a forrás. Tartalomjegyzék: [On the show](README.md).
@@ -36,7 +36,11 @@ Nincs rögzítve.
 Player A nyerte az 1. játékot.
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk: [docs/games/card-janggi.md](../games/card-janggi.md); az ottani (ours) jelölésű részek a mi saját javaslataink.
+- A forrás nem ad meg táblát és kezdőmezőket: mi 5×5-ös táblán, saját felállással játszunk.
+- Mindkét oldalnak az öt kártyából egy-egy van; az első kirakásnál a második játékos ötödik kártyája a kimaradó, ezt használja utoljára.
+- A bábuk átugorhatják egymást; ha egy kártyával nincs szabályos lépés, a kártya elfogy, és a kör kimarad.
+- Ha 40 lépés után sincs győztes, a kört a megmaradt bábuk száma dönti el, utána az, hogy a nagy bábu milyen közel van a céljához.
+- Egy bot ellen játszol; nincs előzetes gyakorlás.
 
 ### Hiányosságok
 - A tábla mérete és a kezdőállások nincsenek megadva (az oldal egy másik műsor Card Chess oldalára mutat).

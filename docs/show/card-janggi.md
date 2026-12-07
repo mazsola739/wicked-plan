@@ -1,6 +1,6 @@
 # Card Janggi on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/card-janggi.md).
+How this game was played on The Devil's Plan. Our version: [rules page](../games/card-janggi.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -36,7 +36,11 @@ Not recorded.
 Player A won game 1.
 
 ### Differences from our version
-Our rules page for it is [docs/games/card-janggi.md](../games/card-janggi.md); the parts marked (ours) there are our own proposals.
+- The source gives no board or starting squares: we play on 5×5 squares with our own set-up.
+- Each side has one of each of the five cards; in the first laying the second player's fifth card is the one left over, used last.
+- Pieces jump over others; a card with no legal move is used up and the turn passes.
+- A round with no winner after 40 moves is decided by pieces left, then by how near the large piece is to its target.
+- You play one bot; there is no practice session beforehand.
 
 ### Gaps
 - Board size and starting positions are not given (the page points to another show's Card Chess page).

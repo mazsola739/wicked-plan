@@ -1,6 +1,6 @@
 # Point Gomoku on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/point-gomoku.md).
+How this game was played on The Devil's Plan. Our version: [rules page](../games/point-gomoku.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -20,7 +20,8 @@ Player A won with strong moves.
 A returned to the main game with 5 pieces. B was the last player eliminated in exile, and the exile stage ended.
 
 ### Differences from our version
-Our rules page for it is [docs/games/point-gomoku.md](../games/point-gomoku.md); the parts marked (ours) there are our own proposals. (It is a different game from Blind Gomoku as far as the name shows.)
+- The source gives no rules at all, so the whole version is our own: an 11×11 board, points for runs of three, four and five or more, first to 15 wins.
+- 30 seconds per move, against one bot.
 
 ### Gaps
 - No rules, board, point scoring or move record.

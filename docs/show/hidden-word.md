@@ -1,6 +1,6 @@
 # Hidden Word on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/hidden-word.md).
+How this game was played on The Devil's Plan. Our version: [rules page](../games/hidden-word.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -47,7 +47,10 @@ leaves open. Index: [On the show](README.md).
 | 6 | C | 4 | eliminated |
 
 ### Differences from our version
-Our rules page for it is [docs/games/hidden-word.md](../games/hidden-word.md); the parts marked (ours) there are our own proposals.
+- Similarity comes from our own table of topic tags over 300 common nouns, not from a language model, and the words are English.
+- A hint that is, contains or is part of the hidden word is not allowed.
+- Where the source is unclear: every correct guesser scores 1 and the questioner 1 too; everyone starts with 2 pieces.
+- 4 to 6 seats against bots; no places or prizes at stake.
 
 ### Gaps
 - The round-by-round log is empty in the source.

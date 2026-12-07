@@ -1,6 +1,6 @@
 # Tower of Equations: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Planben. A Wicked Plan még nem tartalmazza ennek a játéknak a változatát; a mi szabályoldalunk [itt](../games/tower-of-equations.md) található.
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/tower-of-equations.md).
 A NamuWiki epizódvezetőiből (gépi fordításban) rögzítve, a saját szavainkkal. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, mit
 hagy nyitva a forrás. Tárgymutató: [A műsorban](README.md).
@@ -30,7 +30,11 @@ hagy nyitva a forrás. Tárgymutató: [A műsorban](README.md).
 - A érte el először a 7-et, túlél. B túlél. C kiesett.
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk a [docs/games/tower-of-equations.md](../games/tower-of-equations.md); az ott (ours) jelölt részek a mi saját javaslataink.
+- Saját blokkjaink: 3 halom, egyenként 5 blokk; a képletet balról jobbra, műveleti elsőbbség nélkül számoljuk.
+- A célokat úgy generáljuk, hogy mindegyik 1–6 lépésben megépíthető legyen.
+- Rövidebbek az idők: 5, 2 és 2 perc helyett 90, 30 és 60 másodperc.
+- Sikertelen építés után a blokkok visszakerülnek a helyükre.
+- Két bot ellen játszol.
 
 ### Hiányosságok
 - A kockakészlet, a kezdő veremek, a játékban lévő műveleti jelek és a műveletek sorrendje nincs megadva.

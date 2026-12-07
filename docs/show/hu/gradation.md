@@ -1,6 +1,6 @@
 # Gradation: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan-ben. A Wicked Plan-ben ennek a játéknak még nincs változata; a mi szabályoldalunk [itt van](../games/gradation.md).
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/gradation.md).
 A NamuWiki epizódismertetői alapján (gépi fordítás), saját szavainkkal rögzítve. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, amit a forrás
 nyitva hagy. Tartalomjegyzék: [On the show](README.md).
@@ -63,7 +63,10 @@ C-t tekintették annak, aki a legjobban értette a szabályokat, és számolta a
 - C a döntőbe jut. A és B együtt kiesik (mindkettőjüket a 13. kieső között tüntették fel).
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk: [docs/games/gradation.md](../games/gradation.md); az ott (ours) jelölésű részek a mi saját javaslataink.
+- Minden párbaj előtt új felállást kell beállítani.
+- Sorsolás dönti el, ki játssza az első párbajt, és ki kezd.
+- Ha 7 párbaj után sem nyert senki kettőt egymás után, a legtöbb körpont győz.
+- Két bot ellen játszol.
 
 ### Hiányosságok
 - Az árnyalatok nevei a fordítástól zavarosak ("silver" és "gray" a két közepes árnyalatra).

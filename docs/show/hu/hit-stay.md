@@ -1,6 +1,6 @@
 # Hit, Stay: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan-ben. A Wicked Plan-ben ennek a játéknak még nincs változata; a mi szabályoldalunk [itt van](../games/hit-stay.md).
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/hit-stay.md).
 A NamuWiki epizódismertetői alapján (gépi fordítás), saját szavainkkal rögzítve. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, amit a forrás
 nyitva hagy. Tartalomjegyzék: [On the show](README.md).
@@ -45,7 +45,11 @@ Kezdő készletek hely szerint: A 45, B 40, C 44, D 44, E 48.
 5. A: kiesett
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk: [docs/games/hit-stay.md](../games/hit-stay.md); az ott (ours) jelölésű részek a mi saját javaslataink.
+- Mindenki 30 zsetonnal indul; nincsenek darabok (piece), amelyek növelnék.
+- A paklit minden körben újrakeverjük.
+- Licitkörönként legfeljebb 3 emelés; aki megállt, nem kérhet újra lapot; egy kézben legfeljebb 8 lap lehet.
+- A 30. kör után a zsetonok döntik el a sorrendet.
+- 3–5 hely (az oldalon te és 3 bot).
 
 ### Hiányosságok
 - A 4.-16. kör nincs naplózva (csak címsorok); B és D kiesésének pontos sorrendje és köre a nézettségi adatokból és a végső rangsorból következtetett.

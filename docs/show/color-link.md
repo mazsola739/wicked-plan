@@ -1,6 +1,6 @@
 # Color Link on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/color-link.md).
+How this game was played on The Devil's Plan. Our version: [rules page](../games/color-link.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -27,7 +27,10 @@ Not recorded.
 Player A, who had lost game 1, won game 2: one game each.
 
 ### Differences from our version
-Our rules page for it is [docs/games/color-link.md](../games/color-link.md); the parts marked (ours) there are our own proposals.
+- The source gives no board sizes or layouts: every round we generate an 11×11 board with 6 to 10 blocked squares that has a full solution.
+- Black and white pieces only block their square.
+- If no more pieces can be placed, the rules decide at once who gets the point.
+- You play one bot.
 
 ### Gaps
 - Board sizes and layouts are not given.

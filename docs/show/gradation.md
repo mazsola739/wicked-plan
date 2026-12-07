@@ -1,6 +1,6 @@
 # Gradation on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/gradation.md).
+How this game was played on The Devil's Plan. Our version: [rules page](../games/gradation.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -63,7 +63,10 @@ C was seen as the one who understood the rules best and counted the remaining nu
 - C to the final. A and B eliminated together (both listed as 13th eliminated).
 
 ### Differences from our version
-Our rules page for it is [docs/games/gradation.md](../games/gradation.md); the parts marked (ours) there are our own proposals.
+- A new line-up is set before every duel.
+- The seed draws who plays the first duel and who leads.
+- If nobody has won two duels in a row after 7 duels, the most round points wins.
+- You play two bots.
 
 ### Gaps
 - The shade names are garbled by translation ("silver" and "gray" for the two middle shades).

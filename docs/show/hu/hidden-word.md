@@ -1,6 +1,6 @@
 # Hidden Word: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan-ben. A Wicked Plan-ben ennek a játéknak még nincs változata; a mi szabályoldalunk [itt van](../games/hidden-word.md).
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/hidden-word.md).
 A NamuWiki epizódismertetői alapján (gépi fordítás), saját szavainkkal rögzítve. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, amit a forrás
 nyitva hagy. Tartalomjegyzék: [On the show](README.md).
@@ -47,7 +47,10 @@ nyitva hagy. Tartalomjegyzék: [On the show](README.md).
 | 6 | C | 4 | kiesett |
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk: [docs/games/hidden-word.md](../games/hidden-word.md); az ott (ours) jelölésű részek a mi saját javaslataink.
+- A hasonlóságot a saját, 300 köznévre készített témacímke-táblánk adja, nem nyelvi modell, és a szavak angolok.
+- Nem lehet olyan súgószó, amely maga a rejtett szó, tartalmazza azt, vagy a része.
+- Ahol a forrás nem világos: minden eltaláló 1 pontot kap, és a kérdező is 1-et; mindenki 2 darabbal (piece) indul.
+- 4–6 hely, botok ellen; nincs helyezéshez kötött tét vagy díj.
 
 ### Hiányosságok
 - A körönkénti napló üres a forrásban.

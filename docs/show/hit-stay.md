@@ -1,6 +1,6 @@
 # Hit, Stay on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/hit-stay.md).
+How this game was played on The Devil's Plan. Our version: [rules page](../games/hit-stay.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -45,7 +45,11 @@ Starting stacks by seat: A 45, B 40, C 44, D 44, E 48.
 5. A: eliminated
 
 ### Differences from our version
-Our rules page for it is [docs/games/hit-stay.md](../games/hit-stay.md); the parts marked (ours) there are our own proposals.
+- Everyone starts with 30 chips; there are no pieces to add to them.
+- The deck is reshuffled every round.
+- At most 3 raises per betting round; once you stay you cannot hit again; a hand holds at most 8 cards.
+- After round 30 the chips decide the ranking.
+- 3 to 5 seats (on the page you and 3 bots).
 
 ### Gaps
 - Rounds 4 to 16 are not logged (headings only); the exact order and rounds of B's and D's exits are inferred from the ratings and the final ranking.

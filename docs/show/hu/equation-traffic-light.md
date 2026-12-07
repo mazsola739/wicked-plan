@@ -1,6 +1,6 @@
 # Equation Traffic Light: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan című műsorban. A Wicked Planben ennek a játéknak még nincs változata; a mi szabályoldalunk [itt](../games/equation-traffic-light.md) van.
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/equation-traffic-light.md).
 A NamuWiki epizódismertetőiből (gépi fordítás) rögzítve, a saját szavainkkal. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, mit
 hagy nyitva a forrás. Tartalomjegyzék: [On the show](README.md).
@@ -44,7 +44,10 @@ G = zöld, Y = sárga, R = piros.
 - A 2:1-re nyerte a döntőt, és bajnok lett; a díj 200 millió won.
 
 ### Eltérések a mi változatunktól
-A mi szabályoldalunk hozzá: [docs/games/equation-traffic-light.md](../games/equation-traffic-light.md); az ottani (ours) jelölésű részek a saját javaslataink.
+- Mindkét játékos egyszerre tippel, és a két színsort egyszerre látják.
+- A műveleti sorrend rögzített: ^, utána × ÷, utána + -; minden lépésnek egész számot kell adnia.
+- Ha 12 kör után sincs győztes, a játék új titkos egyenletekkel indul újra.
+- Egy bot ellen játszol.
 
 ### Hiányosságok
 - Nem mondják meg, ki tippelt először az egyes fordulókban.

@@ -1,6 +1,6 @@
 # Flags Around the World: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan-ben. A Wicked Plan-ben ennek a játéknak még nincs változata; a mi szabályoldalunk [itt van](../games/flags-around-the-world.md).
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/flags-around-the-world.md).
 A NamuWiki epizódismertetői alapján (gépi fordítás), saját szavainkkal rögzítve. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, amit a forrás
 nyitva hagy. Tartalomjegyzék: [On the show](README.md).
@@ -23,7 +23,10 @@ Player A volt biztonságban először, nagyon gyorsan. Player B és Player C a 3
 A és B marad; C kiesett.
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk: [docs/games/flags-around-the-world.md](../games/flags-around-the-world.md); az ott (ours) jelölésű részek a mi saját javaslataink.
+- A forrás jelölési szabálya nem világos: mi 10 zászlót mutatunk, utána a 25-ből pontosan 10-et kell megjelölnöd.
+- A zászlók saját rajzaink, egymásra hasonlító csoportokban, nem a műsor készlete.
+- 3 kör, minden helyes jelölés egy pont; a holtversenyben állók hosszabb ráadásköröket játszanak.
+- Két száműzött helyett 2–4 hely, botok ellen.
 
 ### Hiányosságok
 - Az, hogy a 10 zászló, a 30 másodperc, az 5 helyes válasz, a 10 lehetőség és a 25 választás hogyan illeszkedik egymáshoz, zavaros.

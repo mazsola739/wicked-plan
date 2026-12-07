@@ -1,6 +1,6 @@
 # Equation Traffic Light on the show
 
-How this game was played on The Devil's Plan. Wicked Plan has no version of this game yet; our rules page is [here](../games/equation-traffic-light.md).
+How this game was played on The Devil's Plan. Our version: [rules page](../games/equation-traffic-light.md).
 Recorded from the NamuWiki episode guides (machine-translated), in our own words. Contestants
 are Player A, B …; letters are assigned separately in each section. **Gaps** lists what the source
 leaves open. Index: [On the show](README.md).
@@ -44,7 +44,10 @@ G = green, Y = yellow, R = red.
 - A took the final 2:1 and became champion; prize 200 million won.
 
 ### Differences from our version
-Our rules page for it is [docs/games/equation-traffic-light.md](../games/equation-traffic-light.md); the parts marked (ours) there are our own proposals.
+- Both players guess at the same time and see both sets of colours together.
+- The order of operations is fixed: ^, then × ÷, then + -; every step must give a whole number.
+- After 12 turns with no winner the game is replayed with new secrets.
+- You play one bot.
 
 ### Gaps
 - Who guessed first in each turn is not said.

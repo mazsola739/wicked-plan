@@ -1,6 +1,6 @@
 # Point Gomoku: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan-ben. A Wicked Plan-ben még nincs ilyen játék; a mi szabályoldalunk [itt](../games/point-gomoku.md) van.
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/point-gomoku.md).
 A NamuWiki epizódismertetőiből rögzítve (gépi fordítás), saját szavainkkal. A játékosok
 Player A, B …; a betűket minden szakaszban külön osztjuk ki. A **Hiányosságok** felsorolja, mit
 hagy nyitva a forrás. Index: [A műsorban](README.md).
@@ -20,7 +20,8 @@ Player A erős lépésekkel nyert.
 A 5 zsetonnal tért vissza a fő játékba. B volt az utolsó játékos, aki a száműzetésben kiesett, és a száműzetési szakasz véget ért.
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk: [docs/games/point-gomoku.md](../games/point-gomoku.md); az ott (ours) jelölésű részek a saját javaslataink. (A név alapján a Blind Gomoku-tól különböző játék.)
+- A forrás semmilyen szabályt nem ad meg, ezért az egész változat a sajátunk: 11×11-es tábla, pont a hármas, négyes és legalább ötös sorokért, 15 pont a győzelem.
+- 30 másodperc lépésenként, egy bot ellen.
 
 ### Hiányosságok
 - Nincs szabály, tábla, pontozás vagy lépéslista.

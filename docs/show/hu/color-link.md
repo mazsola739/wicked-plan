@@ -1,6 +1,6 @@
 # Color Link: ahogy a műsorban ment
 
-Így játszották ezt a játékot a The Devil's Plan-ben. A Wicked Plan-nek még nincs ilyen játéka; a mi szabályoldalunk [itt van](../games/color-link.md).
+Így játszották ezt a játékot a The Devil's Plan-ben. A mi változatunk: [szabályoldal](../games/color-link.md).
 A NamuWiki epizódismertetői alapján (gépi fordításból) rögzítve, a saját szavainkkal. A versenyzők
 Player A, B …; a betűket minden szakaszban külön osztottuk ki. A **Hiányosságok** felsorolja, mit hagy
 nyitva a forrás. Tartalomjegyzék: [On the show](README.md).
@@ -27,7 +27,10 @@ Nincs rögzítve.
 Player A, aki az 1. játékot elvesztette, megnyerte a 2. játékot: egy-egy játék.
 
 ### Eltérések a mi változatunktól
-A hozzá tartozó szabályoldalunk: [docs/games/color-link.md](../games/color-link.md); az ottani (ours) jelölésű részek a mi saját javaslataink.
+- A forrás nem ad meg táblaméretet és elrendezést: mi minden körben 11×11-es táblát generálunk 6–10 lezárt mezővel, amelynek van teljes megoldása.
+- A fekete és fehér korongok csak lezárják a mezőjüket.
+- Ha nem lehet több korongot letenni, a szabályok azonnal eldöntik, kié a pont.
+- Egy bot ellen játszol.
 
 ### Hiányosságok
 - A táblák méretei és elrendezései nincsenek megadva.
