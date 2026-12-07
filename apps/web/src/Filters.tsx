@@ -89,6 +89,10 @@ export const activeCount = (filter: Filter): number =>
 export const UI_ICONS = import.meta.glob<string>('./assets/ui-icons/*.svg', { eager: true, import: 'default' });
 export const uiIcon = (name: string) => UI_ICONS[`./assets/ui-icons/${name}.svg`];
 
+/** The owner’s metal badges for the seasons and days (assets/metal: season-1 …, day-1 …), shown as they are. */
+const METAL = import.meta.glob<string>('./assets/metal/*.webp', { eager: true, import: 'default' });
+export const metalIcon = (name: string) => METAL[`./assets/metal/${name}.webp`];
+
 /** A UI icon drawn in its button's colour: the art is the mask, the colour comes from CSS. */
 export function UiIcon({ name, className }: { name: string; className?: string }) {
   return <span className={className} aria-hidden="true" style={{ '--icon': `url("${uiIcon(name)}")` } as CSSProperties} />;
@@ -108,7 +112,7 @@ export function Filters({ open, filter, onChange }: { open: boolean; filter: Fil
               value,
               label: t(label),
               tint: tint(p.key, value),
-              icon: value === 'all' ? undefined : uiIcon(tint(p.key, value)),
+              icon: value === 'all' ? undefined : metalIcon(tint(p.key, value)),
             }))}
             onChange={(value) => onChange({ ...filter, [p.key]: value })}
           />

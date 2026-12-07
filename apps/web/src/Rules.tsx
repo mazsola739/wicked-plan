@@ -4,7 +4,7 @@
 
 import { useEffect, useMemo, useState } from 'react';
 import { Dropdown } from './Dropdown';
-import { ANY, activeCount, type Filter, Filters, KINDS, LEVELS, matches } from './Filters';
+import { ANY, activeCount, type Filter, Filters, KINDS, LEVELS, matches, metalIcon } from './Filters';
 import { GameIcon } from './GameIcon';
 import { t, useLang } from './i18n';
 import { type Links, Markdown, splitTitle } from './Markdown';
@@ -139,7 +139,13 @@ function List({ page, entries }: { page: string; entries: Entry[] }) {
               window.location.hash = rulesHref(e.id);
             }}
           >
-            {e.art ? <GameIcon id={e.id} /> : <span className="rules-noicon" aria-hidden="true" />}
+            {e.art ? (
+              <GameIcon id={e.id} />
+            ) : metalIcon(e.id) ? (
+              <img className="game-icon" src={metalIcon(e.id)} alt="" />
+            ) : (
+              <span className="rules-noicon" aria-hidden="true" />
+            )}
             <span>{label(e)}</span>
           </button>
         </li>

@@ -90,8 +90,9 @@ pick one and play. Solo puzzles are played alone; games for several players are 
   a touch brighter (110%), when the chip lights up or is chosen. Every such icon is drawn in its
   button's (or badge's) one colour: the art's shape is a CSS mask and the accent paints it; a
   disabled chip's icon is grey (#66677D). The Season and Day dropdowns show the owner's season and
-  day icons (`assets/ui-icons/season-n.svg`, 1 to 3 cards, `day-n.svg`, a sun with n rays lit, in their own colours) in place of the dot,
-  on the trigger and on each row; "Any" keeps its empty ring.
+  day badges (2026-12-07: metal, `assets/metal/season-n.webp`, a crowned shield, and `day-n.webp`, a
+  numbered coin, shown as they are, not masked) in place of the dot, on the trigger and on each row;
+  "Any" keeps its empty ring. The season shields are also the seasons' icons in the Rules list.
 - **Game icons** (the owner's art, 2026-11-23; two sets since 2026-11-26): two icons per game,
   256 px, transparent, shown by `GameIcon.tsx`, loaded only when in view. The metal set
   (`assets/icons/<game-id>.webp`) is small in the sidebar's game list, beside the title in the game

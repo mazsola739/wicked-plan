@@ -653,7 +653,7 @@ h2 {
   left: 14px;
 }
 
-/* A season or a day has its icon (assets/ui-icons/season-n, day-n) in place of the dot. */
+/* A season or a day has its metal badge (assets/metal/season-n, day-n) in place of the dot. */
 .pick-icon {
   position: absolute;
   left: 12px;
