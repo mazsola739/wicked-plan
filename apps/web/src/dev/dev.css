@@ -1,0 +1,389 @@
+/* The developer pages (dev/Dev.tsx): the Lab and the Atlas. Dense on purpose: a tool, not a stage. */
+
+.dev {
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 12px 16px 48px;
+}
+
+.dev-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 18px;
+  align-items: center;
+  padding: 8px 0 14px;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 16px;
+}
+
+.dev-nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 0;
+}
+
+.dev-nav a[aria-current="page"],
+.dev-nav a:hover {
+  color: var(--text);
+}
+
+.dev-nav a[aria-current="page"] {
+  border-bottom: 2px solid var(--cyan);
+}
+
+.dev-nav a.dev-brand {
+  color: var(--violet);
+  font-weight: 600;
+  letter-spacing: 0.04em;
+}
+
+.dev h1 {
+  font-size: 1.6rem;
+  margin: 0 0 6px;
+}
+
+.dev h2 {
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin: 14px 0 8px;
+}
+
+.dev .small {
+  font-size: 0.8rem;
+}
+
+.dev .ok {
+  color: var(--g-green);
+}
+
+.dev .bad {
+  color: var(--g-red);
+}
+
+.dev button.link {
+  background: none;
+  border: 0;
+  padding: 4px 0;
+  color: var(--text);
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.dev button.link:hover {
+  color: var(--cyan);
+}
+
+.dev input,
+.dev select,
+.dev textarea {
+  width: 100%;
+  min-height: 40px;
+  padding: 8px 10px;
+  background: var(--bg-raised);
+  color: var(--text);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.dev input[type="checkbox"] {
+  width: auto;
+  min-height: 0;
+}
+
+.dev label {
+  display: grid;
+  gap: 4px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.dev-index ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  max-width: 720px;
+}
+
+.dev-index li {
+  display: grid;
+  gap: 2px;
+  padding: 14px 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--bg-raised);
+}
+
+.dev-index li a {
+  font-size: 1.15rem;
+  color: var(--cyan);
+}
+
+/* Lab: the controls on the left, the table on the right; stacked on a phone. */
+.lab {
+  display: grid;
+  gap: 18px;
+}
+
+@media (min-width: 900px) {
+  .lab {
+    grid-template-columns: 320px 1fr;
+    align-items: start;
+  }
+
+  .lab-side {
+    position: sticky;
+    top: 12px;
+    max-height: calc(100vh - 24px);
+    overflow-y: auto;
+  }
+}
+
+.lab-side section {
+  padding: 4px 12px 14px;
+  border: 1px solid var(--line-soft);
+  border-radius: 12px;
+  background: var(--bg-raised);
+  margin-bottom: 12px;
+  display: grid;
+  gap: 8px;
+}
+
+.lab-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.lab-bots {
+  border: 1px solid var(--line-soft);
+  border-radius: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  font-size: 0.85rem;
+}
+
+.lab-bots label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+}
+
+.lab-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lab-log {
+  margin: 0;
+  padding-left: 2.6em;
+  max-height: 220px;
+  overflow-y: auto;
+  font-family: ui-monospace, monospace;
+  font-size: 0.75rem;
+  color: var(--muted);
+  word-break: break-all;
+}
+
+.lab-tables {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  font-size: 0.85rem;
+}
+
+.lab-tables li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.lab-tables li.on button:first-child {
+  color: var(--cyan);
+}
+
+.lab-main {
+  min-width: 0;
+}
+
+.lab-seats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.lab-turn {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--cyan);
+  margin-right: 6px;
+  box-shadow: 0 0 8px var(--cyan);
+}
+
+.lab-tag {
+  margin-left: 6px;
+  font-size: 0.7rem;
+  color: var(--muted);
+}
+
+.lab-results {
+  list-style: none;
+  padding: 10px 14px;
+  margin: 0 0 12px;
+  border: 1px solid var(--cyan);
+  border-radius: 10px;
+}
+
+.lab-screen {
+  overflow-x: auto;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 8px;
+}
+
+.lab-json {
+  margin: 10px 0;
+  font-size: 0.85rem;
+}
+
+.lab-json summary {
+  cursor: pointer;
+  color: var(--muted);
+  min-height: 32px;
+}
+
+.lab-json pre {
+  max-height: 420px;
+  overflow: auto;
+  padding: 10px;
+  background: var(--bg-raised);
+  border-radius: 8px;
+  font-size: 0.75rem;
+}
+
+.lab-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 10px;
+}
+
+.lab-mini {
+  display: grid;
+  gap: 4px;
+  padding: 6px;
+  border: 1px solid var(--line-soft);
+  border-radius: 10px;
+  background: none;
+  color: var(--text);
+  text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.lab-mini:hover {
+  border-color: var(--cyan);
+}
+
+.lab-mini-name {
+  font-size: 0.8rem;
+  color: var(--muted);
+}
+
+.lab-mini-screen {
+  zoom: 0.42;
+  pointer-events: none;
+  max-height: 900px;
+  overflow: hidden;
+}
+
+/* Atlas */
+.atlas-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.atlas-head h1 {
+  margin: 0;
+}
+
+.atlas-head input:not([type]) {
+  max-width: 260px;
+}
+
+.atlas-head label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.atlas-scroll {
+  overflow-x: auto;
+}
+
+.atlas table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.85rem;
+}
+
+.atlas th {
+  text-align: left;
+  color: var(--muted);
+  font-weight: 500;
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line);
+  white-space: nowrap;
+  position: sticky;
+  top: 0;
+  background: var(--bg);
+}
+
+.atlas td {
+  padding: 6px 8px;
+  border-bottom: 1px solid var(--line-soft);
+  vertical-align: top;
+}
+
+.atlas td .ok,
+.atlas td .bad {
+  margin-right: 3px;
+}
+
+.atlas tr.has-problems td:first-child {
+  box-shadow: inset 3px 0 0 var(--g-red);
+}
+
+.atlas-more td {
+  background: var(--bg-raised);
+}
+
+.atlas-more ul {
+  columns: 2;
+  margin: 4px 0;
+}
+
+.atlas td.atlas-links a {
+  color: var(--cyan);
+  margin-right: 8px;
+}
+
+/* On a phone the table comes first, the controls under it. */
+@media (max-width: 899px) {
+  .lab-main {
+    order: -1;
+  }
+}

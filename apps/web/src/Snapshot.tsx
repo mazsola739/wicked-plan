@@ -20,11 +20,8 @@ export function Snapshot({ id }: { id: string }) {
       ([e]) => {
         if (!e?.isIntersecting) return;
         io.disconnect();
-        try {
-          setView(previewView(id));
-        } catch {
-          // No picture is better than a broken card.
-        }
+        // No picture is better than a broken card.
+        previewView(id).then(setView, () => {});
       },
       { rootMargin: '300px' },
     );

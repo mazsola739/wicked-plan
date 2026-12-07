@@ -1,4 +1,4 @@
-// Shapes of what the rules (crates/rules, through crates/wasm) send to the page.
+// Shapes of what the rules (crates/rules, through the server in crates/server) send to the page.
 
 export interface GameInfo {
   id: string;

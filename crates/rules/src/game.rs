@@ -2,8 +2,8 @@
 //!
 //! `State` holds every secret; `View` is the only thing the page receives for a
 //! player. Rules are pure: no clock, no I/O, no global randomness (time arrives
-//! through `tick`, randomness through the seed). Today the rules run in the
-//! browser; keeping secrets out of the views means a server can referee later.
+//! through `tick`, randomness through the seed). The rules run on the
+//! server (crates/server), which sends each player only their own view.
 
 use serde::Serialize;
 use serde::de::DeserializeOwned;

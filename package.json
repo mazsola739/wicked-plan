@@ -8,9 +8,9 @@
     "apps/*"
   ],
   "scripts": {
-    "dev": "bun run wasm && bun run --filter @wicked-plan/web dev",
-    "wasm": "cargo build --manifest-path crates/Cargo.toml -p wp-wasm --target wasm32-unknown-unknown --release && wasm-bindgen --target web --out-dir apps/web/src/wasm crates/target/wasm32-unknown-unknown/release/wp_wasm.wasm",
-    "build": "bun run wasm && bun run --filter @wicked-plan/web build",
+    "dev": "bun scripts/dev.mjs",
+    "server": "cargo run --release --manifest-path crates/Cargo.toml -p wp-server",
+    "build": "bun run --filter @wicked-plan/web build",
     "test": "cargo test --manifest-path crates/Cargo.toml",
     "typecheck": "bun run --filter '*' typecheck",
     "lint": "biome lint .",
@@ -18,7 +18,9 @@
     "hooks": "git config core.hooksPath .githooks",
     "precommit": "bun scripts/pre-commit.mjs",
     "tunnel": "cloudflared tunnel --url http://localhost:5173",
-    "map": "bun scripts/repomap.mjs"
+    "map": "bun scripts/repomap.mjs",
+    "go": "bun scripts/launcher.mjs",
+    "rikalog": "bun rikalog/cli.mjs"
   },
   "devDependencies": {
     "@biomejs/biome": "2.6.4",

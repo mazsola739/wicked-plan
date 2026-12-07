@@ -12,6 +12,12 @@
       "runtimeExecutable": "bun",
       "runtimeArgs": ["run", "--cwd=apps/web", "preview", "--base", "/wicked-plan/", "--port", "4173", "--strictPort"],
       "port": 4173
+    },
+    {
+      "name": "launcher",
+      "runtimeExecutable": "bun",
+      "runtimeArgs": ["scripts/launcher.mjs"],
+      "port": 2020
     }
   ]
 }

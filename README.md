@@ -27,15 +27,16 @@ bots. An unofficial fan project, inspired by the Netflix show _The Devil's Plan_
   contract: moves, whose turn it is, what each seat may see, the bot, the scores. They are pure and
   seeded: no clock and no other randomness, time arrives as ticks, so the same seed plays the same
   game. Hidden cards, roles and secret numbers stay in the rules' state; the page only ever gets
-  the view of your seat, so a server could referee later without changes.
+  the view of your seat.
 - **Tests**: every game ships with its own tests, and 1,000 random bot games where nothing may
   crash and every game must end. Puzzles get a generator and a solver.
-- **The page** is React 19 + TypeScript (`apps/web`); it runs the rules through WebAssembly
-  (`crates/wasm`, wasm-bindgen).
+- **The server** (`crates/server`, Rust with axum) runs every game: it holds the state, runs the
+  clock and the bots, and sends each player only their own view over a WebSocket.
+- **The page** is React 19 + TypeScript (`apps/web`); it shows the views and sends the moves.
 
 ## Stack
 
-[Rust](https://www.rust-lang.org) 2024 · WebAssembly ([wasm-bindgen](https://github.com/wasm-bindgen/wasm-bindgen)) ·
+[Rust](https://www.rust-lang.org) 2024 · [axum](https://github.com/tokio-rs/axum) · WebSocket ·
 React 19 · TypeScript · [Vite](https://vite.dev) · [Biome](https://biomejs.dev) · [Bun](https://bun.sh)
 
 ## Run locally
@@ -43,17 +44,15 @@ React 19 · TypeScript · [Vite](https://vite.dev) · [Biome](https://biomejs.de
 Once: [Bun](https://bun.sh) 1.4 and [Rust](https://rustup.rs), then
 
 ```bash
-rustup target add wasm32-unknown-unknown
-cargo install wasm-bindgen-cli --version 0.2.106 --locked
 bun install
 bun run dev
 ```
 
 | Script              | What it does                                              |
 | ------------------- | --------------------------------------------------------- |
-| `bun run dev`       | builds the rules to WebAssembly, then serves the page     |
-| `bun run wasm`      | rebuilds the rules for the page after a Rust change       |
-| `bun run test`      | the Rust tests: rules, bots and the wasm bridge           |
+| `bun run dev`       | the game server and the page together (page on port 5173) |
+| `bun run server`    | the game server alone, serving the built page             |
+| `bun run test`      | the Rust tests: rules, bots and the server                |
 | `bun run typecheck` | TypeScript check of the page                              |
 | `bun run lint`      | Biome lint                                                |
 | `bun run build`     | production build of the page into `apps/web/dist/`        |

@@ -22,6 +22,26 @@ function LangSwitch() {
   );
 }
 
+// The owner's door to Pandemonium, the developer pages (docs/dev.md): an ∞ that opens them in a
+// window of their own. Only on the dev server, and not for friends who come in through the tunnel.
+const showDoor = import.meta.env.DEV && !location.hostname.endsWith('trycloudflare.com');
+
+function DevDoor() {
+  if (!showDoor) return null;
+  const open = () => window.open(`${location.origin}${location.pathname}#/dev`, 'wicked-plan-pandemonium', 'popup,width=1440,height=900');
+  return (
+    <button
+      type="button"
+      className="dev-door"
+      title="Pandemonium (developer pages)"
+      aria-label="Pandemonium, the developer pages"
+      onClick={open}
+    >
+      ∞
+    </button>
+  );
+}
+
 export function TopBar({ rules = false }: { rules?: boolean }) {
   // From the Rules view the in-page links bring the picker back first (the picker scrolls to its part).
   return (
@@ -36,6 +56,7 @@ export function TopBar({ rules = false }: { rules?: boolean }) {
         <a className="topnav-keep" href={rulesHref()} aria-current={rules ? 'page' : undefined}>
           {t('Rules')}
         </a>
+        <DevDoor />
         <LangSwitch />
       </span>
     </nav>

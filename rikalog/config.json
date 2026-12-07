@@ -1,0 +1,10 @@
+{
+  "definitionOfDone": [
+    "docs/ updated first when a rule, number or behavior changed (docs/games/<id>.md, its Hungarian how-to too)",
+    "bun run test passes (rules and server)",
+    "bun run typecheck and bun run lint pass; the pre-commit hook passes, no --no-verify",
+    "Checked in the preview at desktop (720 px+) and phone (360 px) size",
+    "Checked in both languages, EN and HU",
+    "The task has notes and a final summary"
+  ]
+}

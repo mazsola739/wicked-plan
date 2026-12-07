@@ -1,4 +1,4 @@
-import { Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { lazy, Suspense, useEffect, useLayoutEffect, useRef, useState } from 'react';
 import { airedOf, seasonOf, stageOf } from './aired';
 import { Emblem, Grin, Peeker } from './Emblem';
 import { ANY, activeCount, CATEGORY_NAME, type Filter, Filters, KINDS, LEVELS, matches, UiIcon } from './Filters';
@@ -10,16 +10,26 @@ import { currentLang, gameShort, setGameScope, t, useLang } from './i18n';
 import { setPaused, start, stop, usePlay } from './play';
 import { Replay } from './Replay';
 import { RulesView } from './Rules';
-import { takeLeftRules, useRulesPage } from './route';
+import { takeLeftRules, useDevPage, useRulesPage } from './route';
 import { Search } from './Search';
 import { Snapshot } from './Snapshot';
 import { TopBar } from './TopBar';
 import type { GameInfo, PlayerResult } from './types';
 
+// The developer pages (docs/dev.md) exist only on the dev server; the build leaves them out.
+const DevView = import.meta.env.DEV ? lazy(() => import('./dev/Dev')) : null;
+
 export function App() {
   const play = usePlay();
   useLang();
   const rules = useRulesPage();
+  const dev = useDevPage();
+  if (DevView && dev !== null)
+    return (
+      <Suspense fallback={<p className="muted center">{t('Loading…')}</p>}>
+        <DevView page={dev} games={play.games} />
+      </Suspense>
+    );
   const current = play.current;
   const info = play.games.find((g) => g.id === current?.gameId);
   setGameScope(info?.id ?? null);

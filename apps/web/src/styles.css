@@ -1517,6 +1517,24 @@ a.btn {
   gap: 4px;
 }
 
+/* The owner's ∞ (TopBar.tsx DevDoor), only on the dev server: opens the developer pages in their own window. */
+.dev-door {
+  min-width: var(--touch);
+  min-height: var(--touch);
+  border: none;
+  background: none;
+  color: var(--violet);
+  font-size: 1.5rem;
+  line-height: 1;
+  cursor: pointer;
+  text-shadow: 0 0 10px color-mix(in srgb, var(--violet) 70%, transparent);
+}
+
+.dev-door:hover {
+  color: var(--cyan);
+  text-shadow: 0 0 10px color-mix(in srgb, var(--cyan) 70%, transparent);
+}
+
 /* EN / HU in the top bar: two small letters, the chosen one lit in cyan. */
 .lang-switch {
   display: inline-flex;

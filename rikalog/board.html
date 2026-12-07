@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Scheme · Wicked Plan</title>
+<style>
+  /* The Wicked Plan palette (apps/web/src/styles.css, :root) */
+  :root {
+    --bg:#08090f; --panel:#141520; --row:#1b1c2a; --border:#343447; --text:#f1f0fa; --muted:#a6a5bc;
+    --ok:#00d68f; --bad:#ff304f; --warn:#ffbf00; --accent:#7c3aed; --accent-soft:#2a1f4a; --shadow:none;
+    color-scheme:dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width:1500px; margin:0 auto; padding:20px 20px 48px; }
+  header.top { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:16px; }
+  h1 { font-size:22px; margin:0 12px 0 0; letter-spacing:-.01em; }
+  .tabs { display:flex; gap:4px; background:var(--panel); border:1px solid var(--border); border-radius:10px; padding:3px; }
+  .spacer { flex:1; }
+  input, select, textarea { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--border); border-radius:8px; padding:6px 9px; }
+  textarea { width:100%; min-height:80px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--accent-soft); border-color:var(--accent); }
+  button, a.btn { border:1px solid transparent; border-radius:8px; padding:6px 12px; cursor:pointer; font:inherit; font-size:13px; font-weight:500; background:var(--accent); color:#fff; text-decoration:none; }
+  button:hover, a.btn:hover { filter:brightness(1.1); }
+  button:disabled { opacity:.5; cursor:default; filter:none; }
+  button.ghost, a.btn { background:transparent; color:#00dfff; border-color:var(--border); }
+  button.ghost:hover { background:var(--accent-soft); filter:none; }
+  button.stop { background:var(--bad); }
+  .tabs button { background:transparent; color:var(--muted); }
+  .tabs button.active { background:var(--accent-soft); color:#00dfff; }
+  .board { display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:16px; align-items:start; }
+  .column { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:10px; min-height:200px; box-shadow:var(--shadow); }
+  .column.over { border-color:var(--accent); background:var(--accent-soft); }
+  .column h2 { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:4px 4px 10px; display:flex; justify-content:space-between; align-items:center; }
+  .card { background:var(--row); border:1px solid var(--border); border-radius:10px; padding:9px 11px; margin-bottom:8px; cursor:pointer; }
+  .card:hover { border-color:var(--accent); }
+  .card.dragging { opacity:.4; }
+  .card .meta { display:flex; flex-wrap:wrap; gap:6px; align-items:center; font-size:12px; color:var(--muted); }
+  .card .title { font-weight:600; margin:3px 0; }
+  .id { font:12px ui-monospace, Consolas, monospace; color:var(--muted); }
+  .pill { font-size:11px; padding:1px 7px; border-radius:99px; background:var(--accent-soft); color:#00dfff; }
+  .pill.high { background:color-mix(in srgb, var(--bad) 15%, transparent); color:var(--bad); }
+  .pill.medium { background:color-mix(in srgb, var(--warn) 18%, transparent); color:var(--warn); }
+  .pill.low { background:var(--row); color:var(--muted); border:1px solid var(--border); }
+  .done-ac { color:var(--ok); }
+  .list .card { display:flex; gap:10px; align-items:baseline; }
+  .list .card .title { flex:1; margin:0; }
+  .docs { display:grid; grid-template-columns:minmax(220px, 320px) minmax(0, 1fr); gap:16px; align-items:start; }
+  .docs nav { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:8px; max-height:80vh; overflow:auto; }
+  .docs nav button { display:block; width:100%; text-align:left; background:transparent; color:var(--text); font-weight:400; }
+  .docs nav button.active { background:var(--accent-soft); color:#00dfff; }
+  .doc { background:var(--panel); border:1px solid var(--border); border-radius:14px; padding:18px 22px; white-space:pre-wrap; overflow-wrap:anywhere; }
+  .empty { color:var(--muted); font-size:13px; padding:6px 4px; }
+  dialog { width:min(860px, calc(100vw - 32px)); max-height:calc(100vh - 32px); border:1px solid var(--border); border-radius:14px; padding:0; background:var(--panel); color:var(--text); box-shadow:0 20px 60px rgba(0,0,0,.3); }
+  dialog::backdrop { background:rgba(10,12,20,.45); }
+  .dlg-head, .dlg-foot { display:flex; gap:8px; align-items:center; padding:12px 18px; border-bottom:1px solid var(--border); position:sticky; background:var(--panel); z-index:1; }
+  .dlg-head { top:0; }
+  .dlg-foot { bottom:0; border-top:1px solid var(--border); border-bottom:0; }
+  .dlg-head input { flex:1; font-weight:600; font-size:16px; }
+  .dlg-body { padding:14px 18px; display:grid; gap:14px; }
+  .fields { display:grid; grid-template-columns:repeat(auto-fit, minmax(160px, 1fr)); gap:10px; }
+  label.f { display:grid; gap:4px; font-size:12px; color:var(--muted); }
+  h3 { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:0 0 6px; display:flex; justify-content:space-between; align-items:center; }
+  .check { display:flex; gap:8px; align-items:flex-start; margin-bottom:6px; }
+  .check input[type=checkbox] { margin-top:8px; }
+  .check textarea { flex:1; min-height:0; field-sizing:content; resize:none; }
+  .check span { flex:1; padding-top:4px; }
+  .links { display:flex; flex-wrap:wrap; gap:6px; }
+  .error { color:var(--bad); font-size:13px; }
+  @media (max-width:900px) { .board, .docs { grid-template-columns:1fr; } }
+  @media (max-width:520px) { main { padding:14px 12px 32px; } }
+</style>
+</head>
+<body>
+<main>
+  <header class="top">
+    <h1>The Scheme</h1>
+    <div class="tabs" id="tabs">
+      <button type="button" data-view="board" class="active">Board</button>
+      <button type="button" data-view="archive">Archive</button>
+      <button type="button" data-view="docs">Docs</button>
+    </div>
+    <input id="filter" type="search" placeholder="Filter: id, title, label…">
+    <div class="tabs" id="priorityChoice" title="Show only one priority"></div>
+    <span class="spacer"></span>
+    <button type="button" id="newTask">New task</button>
+    <a class="btn" href="/">Summoning Circle</a>
+  </header>
+  <div id="view"></div>
+</main>
+
+<dialog id="editor">
+  <form method="dialog" id="form">
+    <div class="dlg-head"><span class="id" id="fId"></span><input id="fTitle" placeholder="Title" required><button type="button" class="ghost" id="close">Close</button></div>
+    <div class="dlg-body">
+      <p class="error" id="fError" hidden></p>
+      <div class="fields">
+        <label class="f">Status<select id="fStatus"></select></label>
+        <label class="f">Priority<select id="fPriority"></select></label>
+        <label class="f">Labels (comma separated)<input id="fLabels"></label>
+        <label class="f">Parent<input id="fParent" placeholder="TASK-012"></label>
+      </div>
+      <div id="fRelations" class="links"></div>
+      <label class="f">Description<textarea id="fDescription" rows="4"></textarea></label>
+      <div><h3>Acceptance criteria <button type="button" class="ghost" id="addAc">Add</button></h3><div id="fAc"></div></div>
+      <label class="f">Plan<textarea id="fPlan" rows="3"></textarea></label>
+      <label class="f">Notes<textarea id="fNotes" rows="3"></textarea></label>
+      <label class="f">Final summary<textarea id="fSummary" rows="3"></textarea></label>
+      <div id="dodBox"><h3>Definition of done</h3><div id="fDod"></div></div>
+    </div>
+    <div class="dlg-foot">
+      <button type="button" id="save">Save</button>
+      <button type="button" class="ghost" id="archiveOne">Archive</button>
+      <button type="button" id="restoreOne" hidden>Restore to the board</button>
+      <span class="spacer"></span><span class="id" id="fDates"></span>
+    </div>
+  </form>
+</dialog>
+
+<script>
+const $ = id => document.getElementById(id)
+const el = (tag, props = {}, children = []) => {
+  const node = Object.assign(document.createElement(tag), props)
+  node.append(...children)
+  return node
+}
+const state = { mtime: null, tasks: [], statuses: [], priorities: [], docs: [], view: 'board', doc: null, editing: null, priority: '' }
+
+async function api(path, body) {
+  const options = body === undefined ? {} : { method: 'POST', headers: { 'content-type': 'application/json', 'x-rikalog': '1' }, body: JSON.stringify(body) }
+  const res = await fetch(`/api/rikalog${path}`, options)
+  const data = await res.json()
+  if (!res.ok) throw new Error(data.error ?? res.statusText)
+  return data
+}
+
+async function load(force) {
+  const data = await api(force || state.mtime === null ? '' : `?since=${state.mtime}`)
+  if (data.unchanged) return
+  Object.assign(state, data)
+  if (state.view === 'board') render()
+}
+
+const matches = t => {
+  const q = $('filter').value.trim().toLowerCase()
+  if (state.priority && t.priority !== state.priority) return false
+  return !q || [t.id, t.title, ...(t.labels ?? [])].some(v => v?.toLowerCase().includes(q))
+}
+
+/** All, then one button per priority the board knows; the one on is lit, All clears it (TASK-350) */
+function priorityChoice() {
+  $('priorityChoice').replaceChildren(...['', ...state.priorities].map(priority => {
+    const btn = el('button', { className: priority === state.priority ? 'active' : '', textContent: priority ? priority[0].toUpperCase() + priority.slice(1) : 'All' })
+    btn.onclick = () => { state.priority = priority; render() }
+    return btn
+  }))
+}
+const acText = t => (Array.isArray(t.ac) ? (t.ac.length ? `${t.ac.filter(c => c.done).length}/${t.ac.length}` : '') : t.ac)
+
+function card(t) {
+  const ac = acText(t)
+  const meta = el('div', { className: 'meta' }, [el('span', { className: 'id', textContent: t.id })])
+  if (t.priority) meta.append(el('span', { className: `pill ${t.priority}`, textContent: t.priority }))
+  for (const label of t.labels ?? []) meta.append(el('span', { className: 'pill', textContent: label }))
+  const node = el('div', { className: 'card', draggable: state.view === 'board' }, [meta, el('div', { className: 'title', textContent: t.title })])
+  if (ac) node.append(el('div', { className: 'meta' }, [el('span', { className: ac.split('/')[0] === ac.split('/')[1] ? 'done-ac' : '', textContent: `criteria ${ac}` })]))
+  node.onclick = () => openTask(t.id)
+  node.ondragstart = e => { e.dataTransfer.setData('text/plain', t.id); node.classList.add('dragging') }
+  node.ondragend = () => node.classList.remove('dragging')
+  return node
+}
+
+function column(status) {
+  const tasks = state.tasks.filter(t => t.status === status && matches(t))
+  const head = el('h2', {}, [el('span', { textContent: `${status} · ${tasks.length}` })])
+  if (status === 'Done' && tasks.length) {
+    const btn = el('button', { className: 'ghost', textContent: 'Archive all' })
+    btn.onclick = async () => { await api('/archive-done', {}); load(true) }
+    head.append(btn)
+  }
+  const col = el('div', { className: 'column' }, [head, ...(tasks.length ? tasks.map(card) : [el('p', { className: 'empty', textContent: 'Nothing here.' })])])
+  col.ondragover = e => { e.preventDefault(); col.classList.add('over') }
+  col.ondragleave = () => col.classList.remove('over')
+  col.ondrop = async e => {
+    e.preventDefault()
+    col.classList.remove('over')
+    const task = state.tasks.find(t => t.id === e.dataTransfer.getData('text/plain'))
+    if (!task || task.status === status) return
+    try { await api(`/update/${task.id}`, { changes: { status }, expectUpdated: task.updated }) } catch (error) { alert(error.message) }
+    load(true)
+  }
+  return col
+}
+
+async function renderArchive() {
+  const q = $('filter').value.trim()
+  const { tasks } = await api(`/archive?q=${encodeURIComponent(q)}&priority=${encodeURIComponent(state.priority)}`)
+  if (state.view !== 'archive') return
+  const hint = el('p', { className: 'empty', textContent: q ? `${tasks.length} archived match(es).` : `The ${tasks.length} newest archived tasks (highest id first). Type in the filter to search them all.` })
+  $('view').replaceChildren(el('div', { className: 'list column' }, [hint, ...tasks.map(card)]))
+}
+
+async function renderDocs() {
+  const q = $('filter').value.trim().toLowerCase()
+  const docs = state.docs.filter(d => !q || `${d.id} ${d.title}`.toLowerCase().includes(q))
+  const nav = el('nav', {}, docs.map(d => {
+    const btn = el('button', { className: d.id === state.doc?.id ? 'active' : '', textContent: `${d.id} ${d.title}` })
+    btn.onclick = async () => { state.doc = await api(`/doc/${d.id}`); renderDocs() }
+    return btn
+  }))
+  $('view').replaceChildren(el('div', { className: 'docs' }, [nav, el('article', { className: 'doc', textContent: state.doc?.text ?? 'Pick a doc on the left.' })]))
+}
+
+function render() {
+  priorityChoice()
+  if (state.view === 'board') $('view').replaceChildren(el('div', { className: 'board' }, state.statuses.map(column)))
+  else if (state.view === 'archive') renderArchive()
+  else renderDocs()
+}
+
+// --- editor ---
+const options = (select, values, current) => select.replaceChildren(...values.map(v => el('option', { value: v, textContent: v || '(none)', selected: v === (current ?? '') })))
+
+function checkRow(item, editable) {
+  const box = el('input', { type: 'checkbox', checked: item.done })
+  const row = el('div', { className: 'check' }, [box])
+  if (editable) {
+    const text = el('textarea', { rows: 1, value: item.text })
+    const remove = el('button', { type: 'button', className: 'ghost', textContent: '✕', title: 'Remove' })
+    remove.onclick = () => row.remove()
+    row.append(text, remove)
+    row.read = () => ({ text: text.value.trim(), done: box.checked })
+  } else {
+    row.append(el('span', { textContent: item.text }))
+    row.read = () => ({ text: item.text, done: box.checked })
+  }
+  return row
+}
+const readChecks = id => [...$(id).children].map(row => row.read()).filter(c => c.text)
+
+function fill(task, archived) {
+  state.editing = { task, archived }
+  const isNew = !task.id
+  $('fError').hidden = true
+  $('fId').textContent = task.id ?? 'new'
+  $('fTitle').value = task.title ?? ''
+  options($('fStatus'), state.statuses, task.status ?? 'To Do')
+  options($('fPriority'), ['', ...state.priorities], task.priority)
+  $('fLabels').value = (task.labels ?? []).join(', ')
+  $('fParent').value = task.parent ?? ''
+  $('fParent').disabled = !isNew
+  $('fDescription').value = task.description ?? ''
+  $('fPlan').value = task.plan ?? ''
+  $('fNotes').value = task.notes ?? ''
+  $('fSummary').value = task.summary ?? ''
+  $('fAc').replaceChildren(...(task.ac ?? []).map(c => checkRow(c, true)))
+  $('fDod').replaceChildren(...(task.dod ?? []).map(c => checkRow(c, false)))
+  $('dodBox').hidden = isNew || !task.dod?.length
+  const related = [
+    ...(task.parent ? [['parent', task.parent]] : []),
+    ...state.tasks.filter(t => t.parent && t.parent === task.id).map(t => ['subtask', t.id]),
+    ...(task.dependencies ?? []).map(id => ['depends on', id])
+  ]
+  $('fRelations').replaceChildren(...related.map(([kind, id]) => {
+    const btn = el('button', { type: 'button', className: 'ghost', textContent: `${kind}: ${id}` })
+    btn.onclick = () => openTask(id)
+    return btn
+  }))
+  $('fDates').textContent = task.created ? `created ${task.created} · updated ${task.updated ?? '-'}` : ''
+  for (const node of $('form').querySelectorAll('input, select, textarea, #addAc')) if (node.id !== 'fParent') node.disabled = archived
+  $('save').hidden = archived
+  $('archiveOne').hidden = archived || isNew
+  $('restoreOne').hidden = !archived
+  if (!$('editor').open) $('editor').showModal()
+}
+
+async function openTask(id) {
+  try {
+    const { task, archived } = await api(`/view/${encodeURIComponent(id)}`)
+    fill(task, archived)
+  } catch (error) { alert(error.message) }
+}
+
+function formChanges() {
+  return {
+    title: $('fTitle').value.trim(),
+    status: $('fStatus').value,
+    priority: $('fPriority').value,
+    labels: $('fLabels').value.split(',').map(s => s.trim()).filter(Boolean),
+    description: $('fDescription').value.trim(),
+    plan: $('fPlan').value.trim(),
+    notes: $('fNotes').value.trim(),
+    summary: $('fSummary').value.trim(),
+    ac: readChecks('fAc'),
+    ...(state.editing.task.dod?.length ? { dod: readChecks('fDod') } : {})
+  }
+}
+
+async function guarded(action) {
+  try {
+    await action()
+    $('editor').close()
+    load(true)
+  } catch (error) {
+    $('fError').textContent = error.message
+    $('fError').hidden = false
+  }
+}
+
+$('save').onclick = () => guarded(async () => {
+  const changes = formChanges()
+  const { task } = state.editing
+  if (!changes.title) throw new Error('A task needs a title')
+  if (task.id) await api(`/update/${task.id}`, { changes, expectUpdated: task.updated })
+  else await api('/create', { ...changes, parent: $('fParent').value.trim() || undefined })
+})
+$('archiveOne').onclick = () => guarded(() => api(`/archive/${state.editing.task.id}`, {}))
+$('restoreOne').onclick = () => guarded(() => api(`/restore/${state.editing.task.id}`, {}))
+$('close').onclick = () => $('editor').close()
+$('addAc').onclick = () => { const row = checkRow({ text: '', done: false }, true); $('fAc').append(row); row.querySelector('textarea').focus() }
+$('newTask').onclick = () => fill({}, false)
+
+for (const btn of $('tabs').children) btn.onclick = () => {
+  state.view = btn.dataset.view
+  for (const b of $('tabs').children) b.classList.toggle('active', b === btn)
+  render()
+}
+let filterTimer
+$('filter').oninput = () => { clearTimeout(filterTimer); filterTimer = setTimeout(render, 200) }
+
+load(true)
+// Only the file's change time is checked, so polling costs next to nothing; the CLI's edits show up here
+setInterval(() => { if (!document.hidden && !$('editor').open) load().catch(() => {}) }, 4000)
+</script>
+</body>
+</html>

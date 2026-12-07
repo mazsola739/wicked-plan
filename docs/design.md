@@ -16,9 +16,15 @@ pick one and play. Solo puzzles are played alone; games for several players are 
     key, a missing translation shows the English); `locales/hu/common.ts` for the page,
     `locales/hu/<game-id>.ts` per game (Hungarian name (used by the search; the page shows the English name) and short, screen strings, patterns for the
     lines the rules write) and `locales/hu/howto/<game-id>.md` (the Hungarian How to play).
-- **No rooms and no server for now:** the page is a game picker. A room/server layer may come later;
-  the rules keep secrets out of the views so a server could referee without changes.
-- **Rules in Rust:** one `crates/rules` crate, run in the browser through WebAssembly.
+- **Every game runs on the server** (decided 2026-12-07): solo puzzles and games for several players
+  alike. The Rust server (`crates/server`) holds each game's `State`, runs its clock and bots, and
+  sends a player only their own view over one WebSocket (`/ws`); the page only shows views and sends
+  moves. One way for every game, so rooms with friends can be added on the same path.
+  - **Locally first:** the server runs on the owner's machine; `bun run tunnel` gives a public
+    address that friends and phones open. Hosting comes later.
+  - The protocol is in `crates/server/src/main.rs` (its top comment) and `apps/web/src/play.ts`.
+- **Rules in Rust:** one `crates/rules` crate, used by the server. (Until 2026-12-07 it ran in the
+  browser through WebAssembly.)
 - **Bots:** in games for several players the other seats are bots that move by themselves
   (seats: the game's minimum, or 4 when it allows more).
 - **The show's names, our own versions** (decided 2026-11-24): each game carries the show's official
@@ -187,7 +193,8 @@ pick one and play. Solo puzzles are played alone; games for several players are 
 ## Open questions (the owner decides)
 
 - Should games keep a score history or best scores on the page?
-- Rooms with friends: when, and with which server?
+- Rooms with friends: how a room is made and joined, and what happens when a player drops out.
+- Hosting: where the server runs once it is more than the owner's machine.
 
 ## Milestones
 
@@ -195,4 +202,5 @@ pick one and play. Solo puzzles are played alone; games for several players are 
 |---|---|---|
 | P1 | Rules in Rust + WebAssembly; the page with six solo puzzles | Every puzzle can be played through in the browser — done 2026-11-22 |
 | P2 | Game picker page, bots for several seats, all 45 remaining games | Every catalogue game can be played through on desktop and phone, its tests (bot games) pass — done 2026-11-23 |
+| P3a | Every game on the server (WebSocket), reached locally and through the tunnel | Every game plays as before, through the server |
 | P3 | Rooms with friends (server) | Two people play one game together |

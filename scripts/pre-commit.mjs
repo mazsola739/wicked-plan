@@ -85,7 +85,7 @@ for (const w of all) {
   if (w.scripts.typecheck) ok = run(`${w.dir} typecheck`, `${BUN} run --silent typecheck`, cwd) && ok;
 }
 
-// Rust (crates/: rules and the wasm bridge): format check, then every test.
+// Rust (crates/: the rules and the server): format check, then every test.
 if (staged.some((f) => f.startsWith('crates/') && f.endsWith('.rs'))) {
   const manifest = `--manifest-path "${join(ROOT, 'crates/Cargo.toml')}"`;
   ok = run('rust format', `cargo fmt --all ${manifest} --check`) && ok;

@@ -27,4 +27,11 @@ export function takeLeftRules(): boolean {
   return was;
 }
 
+/** The developer page named in the address ("#/dev", "#/dev/lab" …): '' for the index, null elsewhere. */
+export function useDevPage(): string | null {
+  const hash = useSyncExternalStore(subscribe, () => window.location.hash);
+  if (hash !== '#/dev' && !hash.startsWith('#/dev/')) return null;
+  return decodeURIComponent(hash.slice('#/dev/'.length));
+}
+
 export const rulesHref = (id = '') => (id ? `#/rules/${encodeURIComponent(id)}` : '#/rules');

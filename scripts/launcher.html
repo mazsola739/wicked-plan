@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Summoning Circle · Wicked Plan</title>
+<style>
+  /* The Wicked Plan palette (apps/web/src/styles.css, :root) */
+  :root {
+    --bg:#08090f; --panel:#141520; --row:#1b1c2a; --line:#343447; --line-soft:#242536; --text:#f1f0fa; --muted:#a6a5bc;
+    --accent:#7c3aed; --cyan:#00dfff; --ok:#00d68f; --warn:#ffbf00; --bad:#ff304f;
+    color-scheme:dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width:1300px; margin:0 auto; padding:24px 20px 48px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:14px; margin-bottom:20px; }
+  h1 { font-size:22px; margin:0; letter-spacing:.02em; }
+  h1 span { color:var(--cyan); }
+  h2 { font-size:12px; font-weight:600; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); margin:14px 0 10px; }
+  .links { display:flex; flex-wrap:wrap; gap:8px; }
+  .layout { display:grid; grid-template-columns:minmax(0, 1fr) minmax(0, 1fr); gap:20px; align-items:start; }
+  .col { display:flex; flex-direction:column; gap:20px; min-width:0; }
+  section { background:var(--panel); border:1px solid var(--line-soft); border-radius:14px; padding:6px 14px 14px; }
+  .row { display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:var(--row); border:1px solid var(--line-soft); padding:10px 12px; border-radius:10px; margin-bottom:8px; }
+  .row:hover { border-color:var(--line); }
+  .row.passed { border-color:color-mix(in srgb, var(--ok) 50%, var(--line)); background:color-mix(in srgb, var(--ok) 8%, var(--row)); }
+  .row.failed { border-color:color-mix(in srgb, var(--bad) 50%, var(--line)); background:color-mix(in srgb, var(--bad) 8%, var(--row)); }
+  .dot { width:9px; height:9px; border-radius:50%; background:var(--bad); flex:none; box-shadow:0 0 0 3px color-mix(in srgb, var(--bad) 18%, transparent); }
+  .on .dot, .passed .dot { background:var(--ok); box-shadow:0 0 0 3px color-mix(in srgb, var(--ok) 20%, transparent); }
+  .half .dot { background:var(--warn); box-shadow:0 0 0 3px color-mix(in srgb, var(--warn) 20%, transparent); }
+  .name { flex:1; min-width:160px; font-weight:600; }
+  .name small { display:block; font-weight:400; color:var(--muted); font-size:12px; }
+  .mono { font:12px ui-monospace, Consolas, monospace; word-break:break-all; }
+  button, a.btn { border:1px solid transparent; border-radius:8px; padding:6px 12px; min-height:34px; cursor:pointer; font:inherit; font-size:13px; font-weight:500; background:var(--accent); color:#fff; text-decoration:none; display:inline-flex; align-items:center; }
+  button:hover, a.btn:hover { filter:brightness(1.15); }
+  button:disabled { opacity:.5; cursor:default; filter:none; }
+  button.stop { background:var(--bad); }
+  button.ghost, a.btn { background:transparent; color:var(--cyan); border-color:color-mix(in srgb, var(--cyan) 35%, var(--line)); }
+  button.ghost.active { background:color-mix(in srgb, var(--cyan) 14%, transparent); }
+  .ok { color:var(--ok); } .fail { color:var(--bad); }
+  /* The tunnel's public address: big, to copy and send */
+  #share { display:none; margin-bottom:20px; padding:16px 18px; border-radius:14px; border:1px solid color-mix(in srgb, var(--cyan) 50%, var(--line)); background:color-mix(in srgb, var(--cyan) 7%, var(--panel)); }
+  #share.show { display:block; }
+  #share .label { font-size:12px; text-transform:uppercase; letter-spacing:.08em; color:var(--muted); }
+  #share .big { display:flex; flex-wrap:wrap; align-items:center; gap:12px; margin-top:6px; }
+  #share a.addr { font:600 clamp(16px, 2.6vw, 26px) ui-monospace, Consolas, monospace; color:var(--cyan); word-break:break-all; text-decoration:none; }
+  #share a.addr:hover { text-decoration:underline; }
+  #share .waiting { color:var(--muted); }
+  .panel { margin-bottom:14px; }
+  .panel .head { display:flex; align-items:center; gap:8px; margin-bottom:6px; }
+  .panel h3 { margin:0; font-size:13px; flex:1; }
+  .logbox { margin:0; padding:10px 12px; min-height:160px; max-height:480px; overflow:auto; white-space:pre-wrap; font:12.5px/1.4 ui-monospace, Consolas, monospace; background:#05060a; color:#cfd6e6; border:1px solid var(--line-soft); border-radius:8px; }
+  .empty { color:var(--muted); font-size:13px; margin:0; padding:4px 0 8px; }
+  @media (max-width:900px) { .layout { grid-template-columns:1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>Summoning</span> Circle</h1>
+    <nav class="links">
+      <a class="btn" href="http://localhost:5173" target="_blank">Page :5173</a>
+      <a class="btn" href="/tests" target="_blank">Trial by Fire</a>
+      <a class="btn" href="/rikalog" target="_blank">The Scheme</a>
+    </nav>
+  </header>
+  <div id="share">
+    <div class="label">Tunnel address (public: anyone with it can open the page)</div>
+    <div class="big" id="shareBody"></div>
+  </div>
+  <div class="layout">
+    <div class="col">
+      <section><h2>Tools</h2><div id="tools"></div></section>
+      <section><h2>Checks</h2><div id="checks"></div></section>
+    </div>
+    <div class="col"><section><h2>Logs</h2><div id="logs"></div></section></div>
+  </div>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, children = []) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+const openLogs = new Set();
+const logBoxes = {};
+const logText = {};
+let last = null;
+let shownLink = null;
+
+const call = (action, id) => fetch(`/${action}/${id}`, { method: 'POST', headers: { 'x-launcher': '1' } }).then((r) => r.json()).then(render);
+
+function toggleLog(id, on = !openLogs.has(id)) {
+  if (on) openLogs.add(id);
+  else openLogs.delete(id);
+  if (last) render(last);
+  refreshLogs();
+}
+
+/** New text in a log box: at the bottom it follows the output, anywhere else it stays put */
+function setBox(box, text) {
+  if (box.textContent === text) return;
+  const atBottom = box.scrollTop + box.clientHeight >= box.scrollHeight - 8;
+  const top = box.scrollTop;
+  box.textContent = text;
+  box.scrollTop = atBottom ? box.scrollHeight : top;
+}
+
+async function refreshLogs() {
+  await Promise.all(
+    [...openLogs].map(async (id) => {
+      logText[id] = (await fetch(`/log/${id}`).then((r) => r.text())) || '(no output yet)';
+      if (logBoxes[id]) setBox(logBoxes[id], logText[id]);
+    }),
+  );
+}
+
+async function copy(button, text) {
+  await navigator.clipboard.writeText(text);
+  const was = button.textContent;
+  button.textContent = 'Copied';
+  setTimeout(() => (button.textContent = was), 1500);
+}
+
+function logButton(id, label) {
+  const b = el('button', { className: `ghost${openLogs.has(id) ? ' active' : ''}`, textContent: label });
+  b.onclick = () => toggleLog(id);
+  return b;
+}
+
+function toolRow(id, t) {
+  const open = t.ports.filter((p) => p.open).length;
+  const state = t.up ? 'on' : open ? 'half' : '';
+  const row = el('div', { className: `row ${state}` });
+  const ports = t.ports.map((p) => `:${p.port} ${p.open ? 'up' : 'down'}`).join(' · ');
+  const elsewhere = t.up && !t.started && t.ports.length ? ' · started outside the launcher' : '';
+  const word = t.up ? 'running' : t.started ? 'starting…' : 'stopped';
+  const name = el('span', { className: 'name', textContent: t.label });
+  name.append(el('small', { className: 'mono', textContent: t.hint }), el('small', { textContent: `${word}${ports ? ` · ${ports}` : ''}${elsewhere}` }));
+  if (t.problem) name.append(el('small', { className: 'fail', textContent: t.problem }));
+  row.append(el('span', { className: 'dot' }), name, logButton(id, 'Log'));
+  if (t.up || t.started || open) {
+    const stop = el('button', { className: 'stop', textContent: 'Stop' });
+    stop.onclick = () => call('stop', id);
+    row.append(stop);
+  } else {
+    const start = el('button', { textContent: 'Start' });
+    start.onclick = () => {
+      call('start', id);
+      toggleLog(id, true);
+    };
+    row.append(start);
+  }
+  return row;
+}
+
+function ago(at) {
+  const s = Math.max(0, Math.round((Date.now() - at) / 1000));
+  if (s < 60) return 'just now';
+  const m = Math.round(s / 60);
+  return m < 60 ? `${m} min ago` : `${Math.round(m / 60)} h ago`;
+}
+
+function checkRow(id, c) {
+  const outcome = c.running || c.code === null ? '' : c.code === 0 ? 'passed' : 'failed';
+  const row = el('div', { className: `row ${outcome}` });
+  const took = c.at && c.startedAt ? ` in ${((c.at - c.startedAt) / 1000).toFixed(1)} s` : '';
+  const state = c.running ? 'running…' : c.stopped ? 'stopped' : c.code === null ? 'not run yet' : `${outcome}${c.code ? ` (exit ${c.code})` : ''}${took} · ${ago(c.at)}`;
+  const name = el('span', { className: 'name', textContent: c.label });
+  name.append(el('small', { className: 'mono', textContent: c.cmd }), el('small', { className: outcome === 'passed' ? 'ok' : outcome ? 'fail' : '', textContent: state }));
+  if (outcome) row.append(el('span', { className: 'dot' }));
+  row.append(name, logButton(id, 'Output'));
+  const button = el('button', { className: c.running ? 'stop' : '', textContent: c.running ? 'Stop' : 'Run' });
+  button.onclick = () => {
+    call(c.running ? 'stopJob' : 'run', id);
+    if (!c.running) toggleLog(id, true);
+  };
+  row.append(button);
+  return row;
+}
+
+function renderShare(tunnel) {
+  const share = $('share');
+  share.classList.toggle('show', tunnel.started);
+  if (shownLink === tunnel.link) return;
+  shownLink = tunnel.link;
+  if (!tunnel.link) return $('shareBody').replaceChildren(el('span', { className: 'waiting', textContent: 'Waiting for the address…' }));
+  const copyButton = el('button', { textContent: 'Copy' });
+  copyButton.onclick = () => copy(copyButton, tunnel.link);
+  $('shareBody').replaceChildren(el('a', { className: 'addr', href: tunnel.link, target: '_blank', textContent: tunnel.link }), copyButton);
+}
+
+function renderLogs({ tools, checks }) {
+  const panels = [...openLogs].map((id) => {
+    const label = (tools[id] ?? checks[id]).label;
+    logBoxes[id] ??= el('pre', { className: 'logbox', tabIndex: 0 });
+    const box = logBoxes[id];
+    setBox(box, logText[id] ?? '(loading…)');
+    const copyButton = el('button', { className: 'ghost', textContent: 'Copy' });
+    copyButton.onclick = () => copy(copyButton, `${label}\n\n${logText[id] ?? ''}`);
+    const close = el('button', { className: 'ghost', textContent: 'Close' });
+    close.onclick = () => toggleLog(id, false);
+    return el('div', { className: 'panel' }, [el('div', { className: 'head' }, [el('h3', { textContent: label }), copyButton, close]), box]);
+  });
+  $('logs').replaceChildren(...(panels.length ? panels : [el('p', { className: 'empty', textContent: 'Press Log or Output on a row to read it here.' })]));
+}
+
+let shownLogs = null;
+function render(status) {
+  last = status;
+  $('tools').replaceChildren(...Object.entries(status.tools).map(([id, t]) => toolRow(id, t)));
+  $('checks').replaceChildren(...Object.entries(status.checks).map(([id, c]) => checkRow(id, c)));
+  renderShare(status.tools.tunnel);
+  // The log panels are rebuilt only when the set of open logs changes, so a scrolled box keeps its place
+  const key = [...openLogs].join();
+  if (key !== shownLogs) {
+    shownLogs = key;
+    renderLogs(status);
+  }
+}
+
+const poll = () => {
+  fetch('/status')
+    .then((r) => r.json())
+    .then(render)
+    .catch(() => {});
+  refreshLogs();
+};
+poll();
+setInterval(poll, 2000);
+</script>
+</body>
+</html>

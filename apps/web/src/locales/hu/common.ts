@@ -7,6 +7,8 @@ const hu: Locale = {
   strings: {
     // Page and landing.
     'Loading…': 'Betöltés…',
+    'The game server is not running.': 'A játékszerver nem fut.',
+    'The connection dropped; the game starts again.': 'Megszakadt a kapcsolat, a játék újraindul.',
     'Wicked Plan, top of the page': 'Wicked Plan, az oldal teteje',
     'How it works': 'Hogyan működik',
     Games: 'Játékok',

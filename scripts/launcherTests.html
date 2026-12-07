@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trial by Fire · Wicked Plan</title>
+<style>
+  /* The launcher's look (scripts/launcher.html) */
+  :root {
+    --bg:#08090f; --panel:#141520; --row:#1b1c2a; --line:#343447; --line-soft:#242536; --text:#f1f0fa; --muted:#a6a5bc;
+    --accent:#7c3aed; --cyan:#00dfff; --ok:#00d68f; --warn:#ffbf00; --bad:#ff304f;
+    color-scheme:dark;
+  }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font:14px/1.45 system-ui, -apple-system, 'Segoe UI', sans-serif; }
+  main { max-width:1300px; margin:0 auto; padding:24px 20px 48px; }
+  header { display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:14px; }
+  h1 { font-size:22px; margin:0 auto 0 0; }
+  h1 span { color:var(--cyan); }
+  h1 small { display:block; font:12px ui-monospace, Consolas, monospace; color:var(--muted); margin-top:2px; }
+  button, a.btn { border:1px solid transparent; border-radius:8px; padding:6px 12px; min-height:34px; cursor:pointer; font:inherit; font-size:13px; font-weight:500; background:var(--accent); color:#fff; text-decoration:none; display:inline-flex; align-items:center; }
+  button:hover, a.btn:hover { filter:brightness(1.15); }
+  button.stop { background:var(--bad); }
+  button.ghost, a.btn { background:transparent; color:var(--cyan); border-color:color-mix(in srgb, var(--cyan) 35%, var(--line)); }
+  input { font:inherit; color:var(--text); background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 10px; min-height:34px; min-width:220px; }
+  input:focus { outline:none; border-color:var(--cyan); }
+  #summary { margin:0 0 14px; padding:10px 14px; border-radius:10px; background:var(--panel); border:1px solid var(--line-soft); }
+  #summary.passed { border-color:color-mix(in srgb, var(--ok) 55%, var(--line)); }
+  #summary.failed { border-color:color-mix(in srgb, var(--bad) 55%, var(--line)); }
+  .n { font-weight:600; font-variant-numeric:tabular-nums; }
+  .ok { color:var(--ok); } .fail { color:var(--bad); } .muted { color:var(--muted); }
+  .groups { display:grid; grid-template-columns:repeat(auto-fill, minmax(300px, 1fr)); gap:10px; align-items:start; }
+  details.group { background:var(--panel); border:1px solid var(--line-soft); border-radius:12px; padding:0 12px; }
+  details.group.failed { border-color:color-mix(in srgb, var(--bad) 60%, var(--line)); grid-column:1 / -1; }
+  details.group > summary { display:flex; align-items:center; gap:8px; padding:10px 0; cursor:pointer; list-style:none; }
+  details.group > summary::-webkit-details-marker { display:none; }
+  .gname { flex:1; font-weight:600; font-family:ui-monospace, Consolas, monospace; font-size:13px; }
+  .count { font:600 11px/1 ui-monospace, Consolas, monospace; padding:3px 7px; border-radius:999px; border:1px solid var(--line); color:var(--muted); }
+  .count.p { background:color-mix(in srgb, var(--ok) 18%, transparent); border-color:color-mix(in srgb, var(--ok) 50%, var(--line)); color:var(--ok); }
+  .count.f { background:var(--bad); border-color:var(--bad); color:#fff; }
+  .test { display:flex; gap:8px; align-items:baseline; padding:3px 0 3px 2px; font:12.5px ui-monospace, Consolas, monospace; border-top:1px solid var(--line-soft); }
+  .test:first-of-type { border-top:none; }
+  .test .mark { flex:none; width:14px; }
+  .test.passed .mark { color:var(--ok); } .test.failed .mark { color:var(--bad); } .test.ignored { color:var(--muted); }
+  .tests { padding-bottom:10px; }
+  pre { margin:4px 0 8px 22px; padding:8px 10px; white-space:pre-wrap; font:12px/1.4 ui-monospace, Consolas, monospace; background:#05060a; color:#cfd6e6; border:1px solid var(--line-soft); border-radius:8px; max-height:360px; overflow:auto; }
+  #raw { margin-top:16px; }
+  #raw summary { cursor:pointer; color:var(--muted); }
+  #raw pre { margin-left:0; max-height:420px; }
+  .empty { color:var(--muted); }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1><span>Trial</span> by Fire<small id="cmd"></small></h1>
+    <input id="filter" type="search" placeholder="Filter: game or test name">
+    <button type="button" id="run">Run all</button>
+    <a class="btn" href="/">Summoning Circle</a>
+  </header>
+  <p id="summary">Not run yet.</p>
+  <div class="groups" id="groups"></div>
+  <details id="raw"><summary>cargo output (the last part)</summary><pre id="output"></pre></details>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+const el = (tag, props = {}, children = []) => {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children);
+  return node;
+};
+/** Groups the reader opened or closed by hand keep that state across refreshes */
+const toggled = {};
+let last = null;
+let timer = null;
+let shownGroups = null;
+
+const post = (path) => fetch(path, { method: 'POST', headers: { 'x-launcher': '1' } }).then((r) => r.json()).then(render);
+const seconds = (ms) => `${(ms / 1000).toFixed(1)} s`;
+
+function renderSummary(s) {
+  const box = $('summary');
+  const { passed, failed, ignored } = s.totals;
+  const outcome = s.running ? '' : s.stopped ? 'stopped' : s.code === null ? '' : s.code === 0 && !failed ? 'passed' : 'failed';
+  box.className = outcome;
+  if (!s.startedAt) {
+    box.textContent = 'Not run yet. Run all runs every test of crates/ (rules and server).';
+    return;
+  }
+  const parts = [
+    `<span class="n ok">${passed}</span> passed`,
+    `<span class="n ${failed ? 'fail' : ''}">${failed}</span> failed`,
+    `<span class="n muted">${ignored}</span> ignored`,
+    `${s.groups.length} groups`,
+    s.running ? `running ${seconds(s.elapsedMs)}…` : `total ${seconds(s.elapsedMs)} (tests ${s.testSeconds.toFixed(2)} s, the rest building)`,
+  ];
+  if (outcome === 'stopped') parts.push('<span class="fail">stopped</span>');
+  else if (outcome === 'failed' && !failed) parts.push(`<span class="fail">cargo failed (exit ${s.code}): see the output below</span>`);
+  box.innerHTML = parts.join(' · ');
+}
+
+function renderGroups(s) {
+  const q = $('filter').value.trim().toLowerCase();
+  const shown = s.groups
+    .map((g) => {
+      if (!q || g.name.toLowerCase().includes(q)) return { g, tests: g.tests };
+      return { g, tests: g.tests.filter((t) => t.full.toLowerCase().includes(q)) };
+    })
+    .filter(({ tests }) => tests.length);
+  if (!shown.length) return $('groups').replaceChildren(el('p', { className: 'empty', textContent: s.groups.length ? 'Nothing matches the filter.' : '' }));
+  $('groups').replaceChildren(
+    ...shown.map(({ g, tests }) => {
+      const failed = g.failed > 0;
+      const box = el('details', { className: `group${failed ? ' failed' : ''}`, open: toggled[g.name] ?? (failed || (q && tests.length < g.tests.length)) });
+      box.ontoggle = () => (toggled[g.name] = box.open);
+      const counts = [el('span', { className: 'count p', textContent: `${g.passed}` })];
+      if (g.failed) counts.push(el('span', { className: 'count f', textContent: `${g.failed} failed` }));
+      if (g.ignored) counts.push(el('span', { className: 'count', textContent: `${g.ignored} ignored` }));
+      box.append(el('summary', {}, [el('span', { className: 'gname', textContent: g.name }), ...counts]));
+      const list = el('div', { className: 'tests' });
+      // Failures first, each with its output
+      const order = { failed: 0, passed: 1, ignored: 2 };
+      for (const t of [...tests].sort((a, b) => order[a.status] - order[b.status] || a.name.localeCompare(b.name))) {
+        const mark = { passed: '✓', failed: '✗', ignored: '–' }[t.status];
+        list.append(el('div', { className: `test ${t.status}`, title: t.full }, [el('span', { className: 'mark', textContent: mark }), el('span', { textContent: t.name.replaceAll('_', ' ') })]));
+        if (t.status === 'failed') list.append(el('pre', { textContent: t.output.trim() || '(no captured output)' }));
+      }
+      box.append(list);
+      return box;
+    }),
+  );
+}
+
+function render(s) {
+  last = s;
+  $('cmd').textContent = s.cmd;
+  const button = $('run');
+  button.textContent = s.running ? 'Stop' : 'Run all';
+  button.className = s.running ? 'stop' : '';
+  renderSummary(s);
+  // Rebuilt only when a result changed, so an open failure keeps its scroll
+  const groups = JSON.stringify(s.groups);
+  if (groups !== shownGroups) {
+    shownGroups = groups;
+    renderGroups(s);
+  }
+  const out = $('output');
+  if (out.textContent !== s.output) out.textContent = s.output;
+  clearTimeout(timer);
+  // Quick while running, slow otherwise (a run started from another tab shows up too)
+  timer = setTimeout(load, s.running ? 700 : 4000);
+}
+
+const load = () =>
+  fetch('/api/tests')
+    .then((r) => r.json())
+    .then(render)
+    .catch(() => (timer = setTimeout(load, 4000)));
+
+$('run').onclick = () => post(last?.running ? '/api/tests/stop' : '/api/tests/run');
+$('filter').oninput = () => last && renderGroups(last);
+load();
+</script>
+</body>
+</html>

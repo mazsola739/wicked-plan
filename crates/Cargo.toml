@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["rules", "wasm"]
+members = ["rules", "server"]
 
 [workspace.package]
 edition = "2024"
@@ -14,7 +14,7 @@ serde_json = "=1.0.154"
 [profile.test]
 opt-level = 1
 
-# The browser build: one optimised unit, no symbols (a smaller wasm that loads faster on a phone).
+# The server build: one optimised unit, no symbols.
 [profile.release]
 lto = true
 opt-level = "s"
